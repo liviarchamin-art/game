@@ -188,6 +188,7 @@ body:before{opacity:.28;background-image:radial-gradient(#9bb6c8 .7px,transparen
 .td-play-actions .btn{padding:12px 10px;min-height:58px}
 .td-play-actions .btn.deny{background:linear-gradient(110deg,#d9434d,#e77c83)}
 .td-play-actions .btn.rebound{background:linear-gradient(110deg,#27966b,#65b9a0)}
+.td-answer-wrap{margin:12px 0}.td-answer-wrap label{display:block;font-size:.75rem;font-weight:850;color:#567082;margin-bottom:6px}.td-answer-wrap textarea{min-height:82px;resize:vertical}
 .td-hand{padding:15px;margin:16px 0;border:1px solid #dbe8ef;border-radius:18px;background:#f8fbfd}
 .td-hand-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
 .td-hand-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
@@ -233,7 +234,7 @@ body:before{opacity:.28;background-image:radial-gradient(#9bb6c8 .7px,transparen
 <div class="td-choice-row"><button class="btn" id="tdTruth">💬 PLAY TRUTH</button><button class="btn" id="tdDare">⚡ PLAY DARE</button></div></div>
 <div class="td-card-stage"><div class="td-card back td-challenge-card" id="tdChallengeCard"><div class="td-card-icon" id="tdChallengeIcon">🫛</div><div class="td-card-label" id="tdChallengeLabel">THE TABLE IS READY</div><div class="td-card-text" id="tdChallengeText">The active challenge will appear here.</div></div></div>
 <div class="td-state-message" id="tdGameStatus">Waiting for the first card…</div>
-<div class="td-play-actions hidden" id="tdResponseActions"><button class="btn" id="tdAccept">✅ ACCEPT & COMPLETE</button><button class="btn rebound" id="tdRebound">↩️ REBOUND</button><button class="btn deny" id="tdDeny">🚫 DENY</button></div>
+<div class="td-answer-wrap hidden" id="tdTruthAnswerWrap"><label for="tdTruthAnswer">YOUR TRUTH ANSWER · THE TABLE CAN SEE THIS</label><textarea class="field" id="tdTruthAnswer" maxlength="400" placeholder="Type your answer here…"></textarea></div><div class="td-play-actions hidden" id="tdResponseActions"><button class="btn" id="tdAccept">✅ ACCEPT & COMPLETE</button><button class="btn rebound" id="tdRebound">↩️ REBOUND</button><button class="btn deny" id="tdDeny">🚫 DENY</button></div>
 <div class="td-hand"><div class="td-hand-title"><strong>Your five counter cards</strong><span class="tiny" id="tdHandCount">5 remaining</span></div><div class="td-hand-cards" id="tdHandCards"></div><p class="note">Rebound sends a challenge back once. Deny blocks it. Used cards leave your hand.</p></div>
 <div class="memory-shelf"><h3>📜 Table activity</h3><div class="td-event-feed" id="tdEvents"></div></div>
 <button class="btn secondary" id="tdLeave" style="width:100%;margin-top:14px">← LEAVE TABLE</button>
@@ -461,7 +462,7 @@ function renderTdGame(){
   $('tdChallengeIcon').textContent=challenge.type==='truth'?'💬':'⚡';
   $('tdChallengeLabel').textContent=challenge.type.toUpperCase()+' · '+(challenge.reboundUsed?'REBOUNDED ONCE':'CHALLENGE');
   $('tdChallengeText').textContent=challenge.text;
-  $('tdGameStatus').textContent=tdGetPlayer(challenge.challengerSlot)?.name+' challenged '+tdGetPlayer(challenge.targetSlot)?.name+'. '+(isTarget?'It is your choice: accept, rebound or deny.':'Waiting for '+(tdGetPlayer(challenge.targetSlot)?.name||'the target')+' to respond.');
+  $('tdGameStatus').textContent=tdGetPlayer(challenge.challengerSlot)?.name+' challenged '+tdGetPlayer(challenge.targetSlot)?.name+'. '+(isTarget?(challenge.type==='truth'?'Type your answer, or use Rebound/Deny.':'Complete the dare, or use Rebound/Deny.'):'Waiting for '+(tdGetPlayer(challenge.targetSlot)?.name||'the target')+' to respond.');
  }else{
   $('tdChallengeCard').className='td-card back td-challenge-card';
   $('tdChallengeIcon').textContent=myTurn?'🃏':'⏳';
@@ -470,6 +471,8 @@ function renderTdGame(){
   $('tdGameStatus').textContent=myTurn?'Choose any other player and challenge them.':'Waiting for '+(tdGetPlayer(tdState.currentTurn)?.name||'the next player')+' to play.';
  }
  $('tdResponseActions').classList.toggle('hidden',!isTarget);
+ $('tdTruthAnswerWrap').classList.toggle('hidden',!isTarget||challenge?.type!=='truth');
+ $('tdAccept').textContent=challenge?.type==='truth'?'📝 SUBMIT TRUTH ANSWER':'✅ DONE — DARE COMPLETE';
  const hand=tdState.yourHand||[],rebound=hand.filter(x=>x==='rebound').length,deny=hand.filter(x=>x==='deny').length;
  $('tdRebound').disabled=!isTarget||!rebound||challenge?.reboundUsed||tdBusy;
  $('tdDeny').disabled=!isTarget||!deny||tdBusy;$('tdAccept').disabled=!isTarget||tdBusy;
@@ -489,8 +492,15 @@ async function tdDraw(type){
  $('tdGameStatus').textContent='Drawing your '+type+' card…';await tdAction('td_draw',{cardType:type,targetSlot});
 }
 async function tdRespond(response){
- $('tdGameStatus').textContent=response==='accept'?'Challenge accepted. Complete it!':response==='rebound'?'Sending it back…':'Using a Deny card…';
- await tdAction('td_respond',{response});
+ const payload={response};
+ if(response==='accept'&&tdState?.activeChallenge?.type==='truth'){
+  const answer=$('tdTruthAnswer').value.trim();
+  if(!answer){$('tdGameStatus').textContent='Add your answer before submitting the truth.';return}
+  payload.answerText=answer;
+ }
+ $('tdGameStatus').textContent=response==='accept'?'Submitting your response…':response==='rebound'?'Sending it back…':'Using a Deny card…';
+ await tdAction('td_respond',payload);
+ if(!tdState?.activeChallenge)$('tdTruthAnswer').value='';
 }
 $('tdStartGame').onclick=()=>tdAction('td_start');
 $('tdCopyCode').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);$('tdCopyCode').textContent='COPIED ✓'}catch(e){alert('Room code: '+roomCode)}};
