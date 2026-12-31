@@ -642,7 +642,7 @@ async function connectTdChannel(){
  tdRoomChannel.subscribe(async status=>{
   const connection=$('tdConnectionStatus');
   if(status==='SUBSCRIBED'){
-   tdReconnectAttempts=0;if(connection)connection.textContent='● LIVE ROOM CONNECTION';
+   if(tdReconnectTimer){clearTimeout(tdReconnectTimer);tdReconnectTimer=null}tdReconnectAttempts=0;if(connection)connection.textContent='● LIVE ROOM CONNECTION';
    const me=tdState.players.find(p=>p.slot===tdState.yourSlot);
    await tdRoomChannel.track({slot:tdState.yourSlot,name:me?.name||playerName,voiceEnabled:tdVoiceEnabled,ready:tdLobbyReady});
    loadTdState();if(tdSyncTimer)clearInterval(tdSyncTimer);tdSyncTimer=setInterval(()=>loadTdState(),4500);
@@ -848,7 +848,7 @@ function ensureTdVoicePeer(remoteSlot){
   if(event.streams&&event.streams[0])audio.srcObject=event.streams[0];
   audio.play().catch(()=>{});
  };
- pc.onconnectionstatechange=updateTdVoiceUI;
+ pc.onconnectionstatechange=()=>{updateTdVoiceUI();if(pc.connectionState==='failed'){const status=$('tdVoiceStatus');if(status)status.textContent='Voice could not connect on this network. Try another network; text chat still works.'}};
  tdVoicePeers.set(remoteSlot,pc);updateTdVoiceUI();return pc;
 }
 async function flushTdVoiceIce(remoteSlot,pc){
