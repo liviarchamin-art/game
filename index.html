@@ -359,6 +359,7 @@ a{color:#9bdcc2}
 .td-chat-compose .btn{padding:10px 14px}
 .td-voice-audios{height:0;overflow:hidden}
 @media(max-width:600px){.td-question-rack{grid-template-columns:repeat(2,minmax(0,1fr))}.td-question-slot{min-height:115px}.td-rack-heading{align-items:flex-start;flex-direction:column}.td-rack-heading span{text-align:left}.td-social-head{flex-direction:column}.td-voice-actions{align-items:flex-start}.td-voice-status{width:100%}}
+.td-draw-question{width:100%;margin:0 0 13px;font-size:.76rem!important;padding:11px!important}
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand">TWO <span>PEAS</span> ✦</div><div style="display:flex;align-items:center;gap:8px"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 SOUND ON</button><button class="lobby-music-toggle" id="lobbyMusicToggle" type="button" aria-pressed="true" title="Original soothing music plays in the Truth or Dare lobby">♫ LOBBY MUSIC ON</button><div class="tag">ONE BRAINCELL CLUB 🧠</div></div></header><div class="floaties" aria-hidden="true"><i>💗</i><i>🫛</i><i>✨</i><i>💌</i></div>
@@ -390,11 +391,12 @@ a{color:#9bdcc2}
 <div class="td-table-stats"><span class="td-stat" id="tdDeckCount">50 challenge cards</span><span class="td-stat" id="tdDiscardCount">0 discarded</span><span class="td-stat">2–4 players</span></div>
 <div id="tdDrawPanel">
 <div class="td-target-wrap"><label for="tdTarget">WHO SHOULD GET THIS CARD?</label><select class="field" id="tdTarget"></select></div>
-<div class="td-rack-heading"><strong>💬 QUESTION CARDS</strong><span>4 SHARED SLOTS · PICK ONE FOR ANY PLAYER</span></div>
-<div class="td-question-rack" id="tdQuestionSlots" aria-label="Four question card slots"></div>
+<div class="td-rack-heading"><strong>💬 YOUR QUESTION CARDS</strong><span>4 PRIVATE SLOTS · START WITH 2</span></div>
+<div class="td-question-rack" id="tdQuestionSlots" aria-label="Your four private question card slots"></div>
+<button class="btn secondary td-draw-question" id="tdDrawQuestion">➕ DRAW A QUESTION CARD</button>
 <div class="td-custom-question"><label for="tdCustomQuestion">🔥 ASK YOUR OWN QUESTION</label><textarea class="field" id="tdCustomQuestion" maxlength="300" placeholder="Type literally any question… funny, bold, curious or a little spicy 😭"></textarea><button class="btn" id="tdAskCustom">SEND MY QUESTION 💌</button></div>
 <div class="td-choice-row"><button class="btn" id="tdDare">⚡ DRAW A DARE CARD</button></div>
-<p class="note">Choose a player first. You can play one of the four Question cards or type your own question. Everyone sees it, and the selected player responds before the next turn.</p>
+<p class="note">Choose any other player, play one of your private Question cards, or write your own. You start with two Question cards and can draw one extra per turn, up to four slots.</p>
 </div>
 <div class="td-deal-stage" id="tdDealStage"><div class="td-deck-pile" aria-hidden="true"><span>🂠</span><small>THE DECK</small></div><div class="td-deal-hand" id="tdDealHand" aria-hidden="true">🫳</div><div class="td-flying-card" id="tdFlyingCard" aria-hidden="true">🂠</div><div class="td-card-stage"><div class="td-card back td-challenge-card" id="tdChallengeCard"><div class="td-card-icon" id="tdChallengeIcon">🫛</div><div class="td-card-label" id="tdChallengeLabel">THE TABLE IS READY</div><div class="td-card-text" id="tdChallengeText">The active challenge will appear here.</div></div></div></div>
 <div class="td-state-message" id="tdGameStatus">Waiting for the first card…</div>
@@ -407,7 +409,7 @@ a{color:#9bdcc2}
   <div class="td-chat-messages" id="tdChatMessages" aria-live="polite"><div class="td-chat-empty">The chat is quiet… suspiciously quiet 👀</div></div>
   <div class="td-chat-compose"><input class="field" id="tdChatInput" maxlength="180" placeholder="Send a message to the table…"><button class="btn" id="tdChatSend">SEND</button></div>
   <div id="tdVoiceAudios" class="td-voice-audios" aria-hidden="true"></div>
-  <p class="note">Voice needs microphone permission. Direct voice connections may not work on every mobile network; text chat still works. Messages are live-only and are not saved.</p>
+  <p class="note">Voice needs microphone permission and connects peer-to-peer, so your network IP may be visible to other players in the room. Some mobile networks block direct voice; text chat still works. Messages are live-only and are not saved.</p>
 </div>
 <button class="btn secondary" id="tdLeave" style="width:100%;margin-top:14px">← LEAVE TABLE</button>
 </section><section class="card hidden" id="waiting"><h2>Answers locked in 🔒</h2><p class="sub">Your answers are submitted. Now we wait for your favourite human to finish their mission.</p><div class="status" id="waitStatus">Checking for your partner…</div><p class="note">This page checks for the other submission automatically. You can leave it open.</p></section>
@@ -671,7 +673,8 @@ function renderTdGame(){
  if([...targetSelect.options].some(o=>o.value===previousTarget))targetSelect.value=previousTarget;
  targetSelect.disabled=!myTurn||!!challenge||tdBusy;
  const questionRack=$('tdQuestionSlots');questionRack.innerHTML='';
- (tdState.questionSlots||[]).forEach((card,i)=>{
+ const questionHand=tdState.yourQuestionHand||[];
+ questionHand.forEach((card,i)=>{
   const button=document.createElement('button');button.type='button';button.className='td-question-slot'+(card?'':' empty');
   button.disabled=!myTurn||!!challenge||!card||tdBusy;
   const number=document.createElement('span');number.className='slot-index';number.textContent='QUESTION SLOT '+(i+1);button.appendChild(number);
@@ -680,7 +683,9 @@ function renderTdGame(){
   questionRack.appendChild(button);
  });
  $('tdCustomQuestion').disabled=!myTurn||!!challenge||tdBusy;
- $('tdAskCustom').disabled=!myTurn||!!challenge||tdBusy||!(tdState.questionSlots||[]).some(Boolean);
+ $('tdAskCustom').disabled=!myTurn||!!challenge||tdBusy||!questionHand.some(Boolean);
+ $('tdDrawQuestion').disabled=!myTurn||!!challenge||tdBusy||!questionHand.some(card=>!card)||!!tdState.questionDrawnThisTurn;
+ $('tdDrawQuestion').textContent=tdState.questionDrawnThisTurn?'✓ QUESTION DRAW USED THIS TURN':'➕ DRAW A QUESTION CARD';
  $('tdDare').disabled=!myTurn||!!challenge||tdBusy;
  if(challenge){
   $('tdChallengeCard').className='td-card td-challenge-card '+challenge.type;
@@ -728,7 +733,7 @@ async function tdDraw(type,extra={}){
 async function tdAskCustomQuestion(){
  const customQuestion=$('tdCustomQuestion').value.trim();
  if(customQuestion.length<4){$('tdGameStatus').textContent='Write a question with at least four characters.';return}
- const slot=(tdState?.questionSlots||[]).findIndex(Boolean);
+ const slot=(tdState?.yourQuestionHand||[]).findIndex(Boolean);
  if(slot<0){$('tdGameStatus').textContent='No Question cards are available right now.';return}
  await tdDraw('truth',{questionSlot:slot,customQuestion});
  if(tdState?.activeChallenge)$('tdCustomQuestion').value='';
@@ -748,7 +753,7 @@ $('tdStartGame').onclick=()=>tdAction('td_start');
 $('lobbyMusicToggle').onclick=()=>{lobbyMusicOn=!lobbyMusicOn;updateLobbyMusicButton();if(lobbyMusicOn&&tdState?.status==='waiting'&&!$('truthDareLobby').classList.contains('hidden'))startLobbyMusic();else if(!lobbyMusicOn)stopLobbyMusic()};
 $('tdCopyCode').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);$('tdCopyCode').textContent='COPIED ✓'}catch(e){alert('Room code: '+roomCode)}};
 $('tdShareCode').onclick=async()=>{const url=location.origin+location.pathname+'?room='+roomCode;const payload={title:'Join my TWO PEAS card table 🃏',text:'Join my Truth or Dare table with code '+roomCode,url};try{if(navigator.share)await navigator.share(payload);else{await navigator.clipboard.writeText(payload.text+' '+url);$('tdShareCode').textContent='INVITE COPIED ✓'}}catch(e){}};
-$('tdDare').onclick=()=>tdDraw('dare');$('tdAskCustom').onclick=tdAskCustomQuestion;
+$('tdDare').onclick=()=>tdDraw('dare');$('tdAskCustom').onclick=tdAskCustomQuestion;$('tdDrawQuestion').onclick=()=>tdAction('td_question_draw');
 $('tdAccept').onclick=()=>tdRespond('accept');$('tdRebound').onclick=()=>tdRespond('rebound');$('tdDeny').onclick=()=>tdRespond('deny');
 function appendTdChat(message,local=false){
  const log=$('tdChatMessages');if(!log)return;
