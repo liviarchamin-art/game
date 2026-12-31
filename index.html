@@ -385,7 +385,7 @@ a{color:#9bdcc2}
 </section>
 <section class="card hidden" id="truthDare">
 <div class="eyebrow">TWO PEAS · THE CARD TABLE</div>
-<div class="td-table-top"><h2 style="margin:14px 0 4px">Truth or Dare 🃏</h2><span class="profile-chip" id="tdRoomBadge">ROOM ------</span></div>
+<div class="td-table-top"><h2 style="margin:14px 0 4px">Question or Dare 🃏</h2><span class="profile-chip" id="tdRoomBadge">ROOM ------</span></div>
 <div class="td-seat-grid" id="tdPlayers"></div>
 <div class="td-turn-panel"><div><div class="tiny">CURRENT TURN</div><strong id="tdTurn">Player 1</strong></div><div class="td-round" id="tdRound">TURN 1</div></div>
 <div class="td-table-stats"><span class="td-stat" id="tdDeckCount">50 challenge cards</span><span class="td-stat" id="tdDiscardCount">0 discarded</span><span class="td-stat">2–4 players</span></div>
@@ -752,7 +752,7 @@ async function tdRespond(response){
 $('tdStartGame').onclick=()=>tdAction('td_start');
 $('lobbyMusicToggle').onclick=()=>{lobbyMusicOn=!lobbyMusicOn;updateLobbyMusicButton();if(lobbyMusicOn&&tdState?.status==='waiting'&&!$('truthDareLobby').classList.contains('hidden'))startLobbyMusic();else if(!lobbyMusicOn)stopLobbyMusic()};
 $('tdCopyCode').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);$('tdCopyCode').textContent='COPIED ✓'}catch(e){alert('Room code: '+roomCode)}};
-$('tdShareCode').onclick=async()=>{const url=location.origin+location.pathname+'?room='+roomCode;const payload={title:'Join my TWO PEAS card table 🃏',text:'Join my Truth or Dare table with code '+roomCode,url};try{if(navigator.share)await navigator.share(payload);else{await navigator.clipboard.writeText(payload.text+' '+url);$('tdShareCode').textContent='INVITE COPIED ✓'}}catch(e){}};
+$('tdShareCode').onclick=async()=>{const url=location.origin+location.pathname+'?room='+roomCode;const payload={title:'Join my TWO PEAS card table 🃏',text:'Join my Question or Dare table with code '+roomCode,url};try{if(navigator.share)await navigator.share(payload);else{await navigator.clipboard.writeText(payload.text+' '+url);$('tdShareCode').textContent='INVITE COPIED ✓'}}catch(e){}};
 $('tdDare').onclick=()=>tdDraw('dare');$('tdAskCustom').onclick=tdAskCustomQuestion;$('tdDrawQuestion').onclick=()=>tdAction('td_question_draw');
 $('tdAccept').onclick=()=>tdRespond('accept');$('tdRebound').onclick=()=>tdRespond('rebound');$('tdDeny').onclick=()=>tdRespond('deny');
 function appendTdChat(message,local=false){
