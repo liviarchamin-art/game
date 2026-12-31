@@ -411,15 +411,19 @@ async function tdRefreshOthers(){
  if(tdRoomChannel){try{await tdRoomChannel.send({type:'broadcast',event:'refresh',payload:{version:tdState?.version||0}})}catch(e){}}
 }
 async function tdAction(action,extra={}){
- if(tdBusy)return;tdBusy=true;
+ if(tdBusy)return;tdBusy=true;let message='';
  try{
   const result=await tdCall(action,{playerKey:tdPlayerKey,...extra});
   tdState=result.game;if(tdState.status==='playing'){show('truthDare');renderTdGame()}else{show('truthDareLobby');renderTdLobby()}
   await tdRefreshOthers();
  }catch(e){
-  if(e.message.toLowerCase().includes('another move')||e.message.toLowerCase().includes('changed at the same time'))await loadTdState();
-  else $('tdGameStatus').textContent=e.message;
- }finally{tdBusy=false}
+  message=e.message;
+  if(message.toLowerCase().includes('another move')||message.toLowerCase().includes('changed at the same time')){await loadTdState();message='The table updated at the same time. Your screen is now refreshed.'}
+ }finally{
+  tdBusy=false;
+  if(tdState?.status==='playing')renderTdGame();else if(tdState)renderTdLobby();
+  if(message){const status=$('tdGameStatus');if(status)status.textContent=message}
+ }
 }
 function tdGetPlayer(playerSlot){return tdState?.players?.find(p=>p.slot===playerSlot)}
 function tdPlayerLabel(p){return p?(p.avatar||'🫛')+' '+p.name:'Waiting for player'}
