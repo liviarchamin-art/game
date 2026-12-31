@@ -240,7 +240,9 @@ async function connectRoomPresence(){
  roomChannel.on('broadcast',{event:'start'},({payload})=>{if(slot==='partner_b'&&!localStart){localStart=true;if(payload?.mode==='truth-dare')enterTruthDare();else enterQuiz(playerName,roomCode,'partner_b')}});
  roomChannel.on('broadcast',{event:'continue-round'},({payload})=>{if(payload?.slot!==slot&&atBreak){partnerContinueReady=true;if(continueReady)continueTogether();else $('quizSyncStatus').textContent='Your partner wants the bonus round too! Hit continue to join them.';}});
  roomChannel.on('broadcast',{event:'question-ready'},({payload})=>{if(payload?.slot!==slot&&payload?.question===index){partnerQuestionReady=true;if(questionReady)advanceTogether();else{$('quizSyncStatus').textContent='Your partner locked this answer. Lock yours to move on together.';$('quizSyncStatus').classList.add('partner-locked');sfx('win');}}});
- roomChannel.on('broadcast',{event:'reaction'},({payload})=>{if(payload?.slot!==slot&&payload?.emoji){$('reactionStatus').textContent='Your partner sent '+payload.emoji;showReaction(payload.emoji);sfx('tap')}});\n roomChannel.on('broadcast',{event:'td-card'},({payload})=>{if(payload?.by!==slot&&payload?.round===tdRound&&!tdCard)applyTruthDareCard(payload)});\n roomChannel.on('broadcast',{event:'td-next'},({payload})=>{if(payload?.by!==slot&&payload?.round===tdRound&&tdCard)advanceTruthDareTurn()});
+ roomChannel.on('broadcast',{event:'reaction'},({payload})=>{if(payload?.slot!==slot&&payload?.emoji){$('reactionStatus').textContent='Your partner sent '+payload.emoji;showReaction(payload.emoji);sfx('tap')}});
+ roomChannel.on('broadcast',{event:'td-card'},({payload})=>{if(payload?.by!==slot&&payload?.round===tdRound&&!tdCard)applyTruthDareCard(payload)});
+ roomChannel.on('broadcast',{event:'td-next'},({payload})=>{if(payload?.by!==slot&&payload?.round===tdRound&&tdCard)advanceTruthDareTurn()});
  roomChannel.subscribe(async status=>{if(status==='SUBSCRIBED'){await roomChannel.track({name:playerName,avatar:$('avatar').value,slot,ready:isReady,started:false,mode:roomMode});$('lobbyStatus').textContent='You are connected to the live room. Waiting for your person…';renderRoomPresence()}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')$('lobbyStatus').textContent='Connection hiccup. Check your internet and refresh.'});
 }
 function renderRoomPresence(){
@@ -351,7 +353,8 @@ function enterTruthDare(){tdTurnSlot='partner_a';tdRound=1;tdCard=null;tdUsedCar
 $('tdTruth').onclick=()=>drawTruthDare('truth');$('tdDare').onclick=()=>drawTruthDare('dare');
 $('tdDone').onclick=()=>finishTruthDareTurn('done');$('tdSkip').onclick=()=>finishTruthDareTurn('skip');
 $('tdExit').onclick=async()=>{if(roomChannel){try{await roomChannel.unsubscribe()}catch(e){}roomChannel=null}history.replaceState({},'',location.pathname);show('home')};
-\nfunction showReaction(emoji){const el=document.createElement('div');el.className='reaction-pop';el.textContent=emoji;document.body.appendChild(el);setTimeout(()=>el.remove(),1450)}
+
+function showReaction(emoji){const el=document.createElement('div');el.className='reaction-pop';el.textContent=emoji;document.body.appendChild(el);setTimeout(()=>el.remove(),1450)}
 document.querySelectorAll('.reaction-btn').forEach(btn=>btn.addEventListener('click',async()=>{const emoji=btn.dataset.emoji;showReaction(emoji);$('reactionStatus').textContent='You sent '+emoji;if(roomChannel)try{await roomChannel.send({type:'broadcast',event:'reaction',payload:{emoji,slot}})}catch(e){$('reactionStatus').textContent='Could not send reaction. Check connection.'}sfx('tap')}));
 function saveProfile(){const profile={name:$('name').value.trim(),avatar:$('avatar').value};try{localStorage.setItem('twopeas_profile',JSON.stringify(profile))}catch(e){}$('profileChip').textContent=profile.avatar+' '+profile.name}
 function loadProfile(){try{const p=JSON.parse(localStorage.getItem('twopeas_profile')||'null');if(p){$('name').value=p.name||'';$('avatar').value=p.avatar||'🫛 Pea';$('profileChip').textContent=p.avatar+' '+(p.name||'Your player profile')}}catch(e){}}
