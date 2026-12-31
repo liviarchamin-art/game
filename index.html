@@ -11,10 +11,61 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
 .hero{text-align:center;margin-bottom:28px}.eyebrow{display:inline-block;color:#f9a8d4;background:#ff6db515;border:1px solid #ff6db544;border-radius:99px;padding:7px 12px;font-size:.78rem;font-weight:700}.hero h1{font-size:clamp(2.4rem,7vw,4.7rem);line-height:1.02;letter-spacing:-.055em;margin:18px 0 12px}.gradient{background:linear-gradient(90deg,#ff8bc8,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:570px;margin:0 auto;line-height:1.65}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,34px);box-shadow:0 22px 70px #0005;backdrop-filter:blur(18px);max-width:680px;margin:0 auto}.card h2{margin:0 0 8px;font-size:1.45rem}.sub{color:var(--muted);margin:0 0 22px;line-height:1.5}.field{display:block;width:100%;margin:9px 0 15px;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:#10091f;color:white;font:inherit;outline:none}.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa22}.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;color:#1a1028;background:linear-gradient(100deg,#ff8bc8,#c4b5fd);transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn.secondary{color:#f4eaff;background:#ffffff0d;border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.note{font-size:.8rem;color:var(--muted);margin-top:17px;line-height:1.5}.hidden{display:none!important}.question-count{font-size:.82rem;color:var(--cyan);font-weight:800}.progress{height:7px;border-radius:99px;background:#ffffff16;margin:13px 0 24px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));transition:width .25s}.question{font-size:1.35rem;line-height:1.35;margin:0 0 18px}.answers{display:grid;gap:10px}.choice{text-align:left;color:white;background:#ffffff09;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font:inherit}.choice:hover,.choice.selected{border-color:var(--pink);background:#ff6db51b}.row{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.status{padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;color:#e9d5ff;line-height:1.55;overflow-wrap:anywhere}.result-list{display:grid;gap:10px;margin:18px 0}.result-item{padding:13px;border-radius:13px;background:#ffffff09;border:1px solid var(--line)}.result-item small{display:block;color:var(--muted);margin-bottom:5px}.score{font-size:3.5rem;font-weight:950;letter-spacing:-.06em;background:linear-gradient(90deg,#ff8bc8,#67e8f9);background-clip:text;color:transparent}.footer{text-align:center;color:#9387a8;font-size:.76rem;margin-top:28px}.tiny{font-size:.78rem;color:var(--muted)}a{color:var(--cyan)}
 @media(max-width:520px){.top{margin-bottom:32px}.tag{font-size:.68rem}.actions .btn{flex:1}.row .btn{flex:1}.card{border-radius:20px}}
+
+/* TWO PEAS — playful arcade makeover */
+:root{--bg:#10091f;--panel:rgba(31,20,54,.82);--line:rgba(255,255,255,.15);--pink:#ff79bd;--purple:#a78bfa;--cyan:#70e7f5;--muted:#c7badb}
+body{background:radial-gradient(ellipse at 8% 12%,#7c2d6b 0,transparent 30%),radial-gradient(ellipse at 90% 8%,#174e70 0,transparent 28%),radial-gradient(ellipse at 50% 100%,#43216a 0,transparent 40%),linear-gradient(145deg,#0b0718,#1a1030 52%,#0a1928);background-attachment:fixed}
+body:before{opacity:.14;background-size:27px 27px}
+.wrap{width:min(1040px,calc(100% - 34px));padding-top:25px}
+.top{margin-bottom:54px}
+.brand{font-size:.9rem;letter-spacing:.16em;background:#ffffff0b;border:1px solid var(--line);border-radius:15px;padding:11px 15px;box-shadow:0 8px 30px #0002}
+.brand span{color:#ff8ac8}
+.tag{background:linear-gradient(110deg,#ff79bd1c,#a78bfa1c);font-weight:750;letter-spacing:.03em}
+.hero{position:relative;margin:0 auto 35px;max-width:780px}
+.eyebrow{box-shadow:0 8px 28px #ff6db522;letter-spacing:.02em}
+.hero h1{font-size:clamp(3rem,8.5vw,6.2rem);line-height:.98;letter-spacing:-.075em;margin:21px 0 17px;text-shadow:0 8px 45px #0003}
+.hero p{font-size:1.04rem;max-width:610px;color:#d0c5df}
+.hero-fun{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:22px auto 0}
+.hero-fun span{font-size:.77rem;font-weight:800;letter-spacing:.015em;padding:8px 12px;border:1px solid #ffffff1c;border-radius:99px;background:#ffffff0b;color:#f5eaff;box-shadow:0 5px 18px #0002}
+.hero-fun span:nth-child(2){transform:rotate(2deg);color:#a5f3fc}
+.hero-fun span:nth-child(3){transform:rotate(-2deg);color:#fbcfe8}
+.card{position:relative;overflow:hidden;max-width:710px;border-radius:29px;padding:clamp(23px,4.5vw,39px);background:linear-gradient(145deg,rgba(46,30,75,.9),rgba(21,17,44,.9));border:1px solid #ffffff20;box-shadow:0 30px 90px #0006, inset 0 1px #ffffff12;backdrop-filter:blur(22px)}
+.card:before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#ff9dceaa,#a78bfa,transparent)}
+.card h2{font-size:clamp(1.35rem,3vw,1.75rem);letter-spacing:-.035em}
+.sub{font-size:.94rem;color:#c8bdd9;line-height:1.65}
+.field{background:#100b20;border:1px solid #ffffff1c;border-radius:15px;padding:15px 16px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.field:focus{border-color:#d69bff;box-shadow:0 0 0 4px #a78bfa24,0 8px 25px #0002;transform:translateY(-1px)}
+.btn{border-radius:15px;padding:14px 20px;background:linear-gradient(110deg,#ff83bd,#c5a7ff 58%,#8be7f3);box-shadow:0 9px 25px #a78bfa28;transition:transform .18s,filter .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 13px 30px #a78bfa44}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.secondary{background:#ffffff0b;border:1px solid #ffffff24;color:#f6eaff;box-shadow:none}
+.btn.secondary:hover{background:#ffffff15;border-color:#ff9dce88}
+.tiny{color:#d4c8e5;font-weight:650}
+.note{color:#a99bbd}
+.question-count{letter-spacing:.1em;font-size:.76rem}
+.progress{height:9px;background:#ffffff12;border:1px solid #ffffff0c}
+.bar{border-radius:99px;box-shadow:0 0 15px #ff79bd88}
+.question{font-size:clamp(1.35rem,3.7vw,1.8rem);letter-spacing:-.035em}
+.choice{position:relative;border-radius:16px;padding:16px 17px;background:linear-gradient(110deg,#ffffff0b,#ffffff05);border-color:#ffffff18;transition:transform .16s,border-color .16s,background .16s,box-shadow .16s}
+.choice:hover{transform:translateX(4px);border-color:#a78bfa99;background:#a78bfa17}
+.choice.selected{border-color:#ff91c8;background:linear-gradient(100deg,#ff79bd25,#a78bfa25);box-shadow:0 0 0 2px #ff79bd18,inset 0 0 25px #a78bfa0b}
+.choice.selected:after{content:"✓";float:right;color:#ff9dce;font-weight:950}
+.status{background:linear-gradient(110deg,#a78bfa13,#67e8f913);border-color:#a78bfa44}
+.score{font-size:clamp(3.7rem,10vw,5.2rem);line-height:1.1}
+.result-item{background:#ffffff0a;border-color:#ffffff16;border-radius:16px;line-height:1.65}
+.footer{color:#a99bbd;letter-spacing:.025em;margin-top:35px}
+@keyframes peaFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes glowPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.hero .eyebrow{animation:glowPulse 3.5s ease-in-out infinite}
+.hero-fun span:first-child{animation:peaFloat 4s ease-in-out infinite}
+.hero-fun span:last-child{animation:peaFloat 4.8s ease-in-out infinite}
+@media(max-width:520px){.top{margin-bottom:38px}.hero{margin-bottom:25px}.hero h1{font-size:clamp(2.8rem,14vw,4.2rem)}.hero p{font-size:.94rem}.hero-fun{gap:7px}.hero-fun span{font-size:.69rem;padding:7px 9px}.card{border-radius:23px}.choice{padding:14px}.actions .btn{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand">TWO <span>PEAS</span> ✦</div><div class="tag">ONE BRAINCELL CLUB 🧠</div></header>
-<section class="hero"><span class="eyebrow">💘 The unofficial couple science lab</span><h1>Are you two actually<br><span class="gradient">clicking?</span></h1><p>Answer the same questions separately, then compare your chaos. No pressure. Just vibes, honesty, and questionable compatibility science.</p></section>
+<section class="hero"><span class="eyebrow">💘 The unofficial couple science lab</span><h1>Are you two actually<br><span class="gradient">clicking?</span></h1><p>Two players. Twelve questions. One extremely unserious experiment. Find out whether your brains are in sync… or just sharing one confused Wi-Fi signal.</p><div class="hero-fun"><span>🎮 2 PLAYER MODE</span><span>💌 PRIVATE ANSWERS</span><span>🧠 CHAOS GUARANTEED</span></div></section>
 <main>
 <section class="card" id="home"><h2>Let's set up your little experiment 🧪</h2><p class="sub">One person creates a room and shares the code. The other joins. Both answer privately before the big reveal.</p>
 <label class="tiny" for="name">Your name</label><input class="field" id="name" maxlength="40" placeholder="e.g. Captain Chaos">
