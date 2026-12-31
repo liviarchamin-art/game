@@ -595,7 +595,7 @@ function renderTdSeats(containerId){
 function renderTdLobby(){
  if(!tdState)return;
  $('tdLobbyCode').textContent=tdState.roomCode;
- $('tdLobbyStatus').textContent=tdState.players.length+' of '+tdState.maxPlayers+' players joined. '+(tdState.players.length>=2?'The host can start whenever everyone is ready.':'Share the invite and wait for at least one more player.');
+ $('tdLobbyStatus').textContent=tdState.players.length+' of '+tdState.maxPlayers+' players joined. '+(tdState.players.length>=2?'At least two players are in. The host can start the table now.':'Share the invite and wait for at least one more player.');
  renderTdSeats('tdLobbySeats');
  const host=tdState.yourSlot===1,canStart=host&&tdState.players.length>=2;
  $('tdStartGame').classList.toggle('hidden',!host);
