@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#160d2b">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7fbff">
 <title>Two Peas — One Braincell Club</title>
 <style>
 :root{color-scheme:dark;--bg:#10091f;--panel:rgba(35,22,61,.78);--line:rgba(255,255,255,.12);--pink:#ff6db5;--purple:#a78bfa;--cyan:#67e8f9;--muted:#b8accb;--white:#fff}
@@ -104,6 +104,38 @@ body:before{opacity:.14;background-size:27px 27px}
 .achievement{display:inline-flex;align-items:center;gap:6px;margin:5px 5px 0 0;padding:8px 11px;border:1px solid #ffffff1b;border-radius:99px;background:#ffffff0a;font-size:.76rem;color:#f4eaff}
 .profile-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:99px;background:#ffffff0b;border:1px solid #ffffff18;font-size:.78rem;color:#e9def6}
 @media(max-width:560px){.profile-row{grid-template-columns:1fr}.mascot{font-size:.8rem}}
+
+/* WHITE EDITION — red, green and sky-blue accents */
+:root{color-scheme:light;--bg:#f7fbff;--panel:rgba(255,255,255,.9);--line:rgba(31,55,76,.14);--pink:#e34f55;--purple:#27966b;--cyan:#66bfe9;--muted:#526477;--white:#182b3b}
+body{color:#182b3b;background:radial-gradient(ellipse at 8% 4%,#e5f5ff 0,transparent 34%),radial-gradient(ellipse at 94% 12%,#e6f7ed 0,transparent 31%),linear-gradient(145deg,#fff 0%,#f5faff 58%,#f2fbf6 100%);background-attachment:fixed}
+body:before{opacity:.28;background-image:radial-gradient(#9bb6c8 .7px,transparent .7px);background-size:30px 30px}
+.brand{color:#18364a;background:#ffffffd9;border-color:#d8e5ed;box-shadow:0 7px 22px #29445a12}.brand span{color:#df414a}
+.tag{color:#31556b;background:#ffffffd9;border-color:#d8e5ed}
+.hero .eyebrow{color:#c93442;background:#fff0f0;border-color:#f2c5c8;box-shadow:0 7px 22px #e34f5518}
+.hero h1{color:#19354a;text-shadow:0 3px 0 #dceaf3,0 7px 16px #42647b22}
+.gradient{background:linear-gradient(100deg,#d93e49 0%,#299767 52%,#55b9e8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#526a7b}.hero-fun span{color:#35566b;background:#fff;border-color:#dce8ef;box-shadow:0 5px 15px #36566b12}.hero-fun span:nth-child(2){color:#21885e}.hero-fun span:nth-child(3){color:#c83e48}
+.card{color:#20394b;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,251,255,.96));border:1px solid #dbe8ef;box-shadow:0 22px 65px #42647b18,inset 0 1px #fff;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.card:before{background:linear-gradient(90deg,transparent,#e34f55aa,#27966baa,#66bfe9aa,transparent)}.card:after{background:linear-gradient(120deg,#fff9,transparent 32%,transparent 70%,#dff2fc55)}
+.card h2{color:#19364a;text-shadow:0 2px 0 #e5eef4,0 4px 9px #31536a18}
+.sub,.tiny{color:#5b7182}.note{color:#708292}
+.field{color:#20394b;background:#fff;border:1px solid #d5e3eb;box-shadow:0 3px 10px #42647b08}.field::placeholder{color:#91a2ae}.field:focus{border-color:#65bde8;box-shadow:0 0 0 4px #66bfe926,0 7px 20px #42647b12}
+.btn{color:#fff;background:linear-gradient(110deg,#d9434d,#27966b 58%,#5dbbe8);box-shadow:0 8px 20px #397d7a22;text-shadow:0 1px 1px #16384a55}.btn:hover{box-shadow:0 12px 26px #397d7a30}
+.btn.secondary{color:#315267;background:#fff;border:1px solid #d4e3eb;box-shadow:0 4px 12px #42647b0d;text-shadow:none}.btn.secondary:hover{background:#f0f8fc;border-color:#8dcbe8}
+.sound-toggle{color:#315267;background:#fff;border-color:#d4e3eb}
+.home-tile{background:linear-gradient(145deg,#fff,#f1f8fc);border-color:#dce8ef;box-shadow:0 8px 20px #42647b0c}.home-tile:after{background:#66bfe922}.home-tile strong{color:#20394b;text-shadow:0 2px 0 #e5eef4}.home-tile small{color:#64798a}
+.mascot{color:#35566b;background:#fff;border-color:#dce8ef;box-shadow:0 6px 18px #42647b0c}
+.lobby-code{color:#20394b;background:linear-gradient(120deg,#fff0f0,#effaf4,#edf8ff);border-color:#d6e7ef;text-shadow:0 3px 0 #d7e7ef,0 7px 15px #42647b25}
+.lobby-tip{color:#486477;background:#f7fbfe;border-color:#dce8ef}.status{color:#31566c;background:linear-gradient(110deg,#eff8ff,#effaf4);border-color:#cfe4ed}
+.question-count{color:#23875e}.question{color:#1c394d;text-shadow:0 2px 0 #e6eef3,0 4px 10px #31536a12}
+.progress{background:#e5edf2;border-color:#dce7ed}.bar{background:linear-gradient(90deg,#df4a54,#27966b,#66bfe9);box-shadow:0 0 12px #66bfe955}
+.choice{color:#2a4558;background:#fff;border-color:#dce7ed;box-shadow:0 3px 10px #42647b08}.choice:hover{color:#1d536b;background:#f0f8fc;border-color:#78c5e8}.choice.selected{color:#1c684c;background:linear-gradient(100deg,#fff0f0,#effaf4);border-color:#54ad80;box-shadow:0 0 0 2px #27966b18}.choice.selected:after{color:#27966b}
+.score{background:linear-gradient(90deg,#d9434d,#27966b,#55b9e8);background-clip:text;color:transparent;text-shadow:0 3px 0 #dcebf1,0 8px 15px #42647b20}
+.result-item{color:#2b485c;background:#f8fbfd;border-color:#dce8ef}.result-item small{color:#708393}
+.chaos-box{color:#35566b;background:linear-gradient(120deg,#fff1f1,#effaf4,#eff8ff);border-color:#d9e7ed}.chaos-box strong{color:#c83e48}
+.achievement,.profile-chip{color:#31566c;background:#f4f9fc;border-color:#d9e6ed}.memory-shelf{background:#f8fbfd;border-color:#dce8ef}.memory-shelf h3{color:#25465a}.memory-entry{color:#526b7c;border-color:#e2ebf0}
+.footer{color:#7a8d9b}a{color:#2389bd}.floaties i{opacity:.2}
+@media(max-width:560px){.card{box-shadow:0 14px 38px #42647b16}.home-tile{box-shadow:0 5px 15px #42647b0c}}
 
 </style></head>
 <body><div class="wrap">
