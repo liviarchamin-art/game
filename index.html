@@ -168,6 +168,38 @@ body:before{opacity:.28;background-image:radial-gradient(#9bb6c8 .7px,transparen
 .td-status{margin:12px 0;padding:13px 15px;min-height:48px;text-align:center}
 .td-actions{display:flex;gap:10px}.td-actions .btn{flex:1}
 @media(max-width:520px){.td-card{min-height:235px;padding:22px 17px}.td-turn-panel{align-items:flex-start;flex-direction:column}.td-actions{flex-direction:column}}
+
+/* Multiplayer Truth or Dare table */
+.td-capacity{max-width:260px;margin:13px auto 4px;text-align:left}
+.td-capacity label{font-size:.72rem;font-weight:850;letter-spacing:.08em;color:#547084}
+.td-lobby-code{font-size:clamp(2.2rem,8vw,3.6rem);font-weight:950;letter-spacing:.18em;text-align:center;padding:15px;margin:17px 0;border-radius:19px;background:linear-gradient(120deg,#fff0f0,#effaf4,#eef8ff);border:1px solid #d6e7ef;color:#20394b;text-shadow:0 3px 0 #d9e9f0}
+.td-seat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.td-seat{padding:13px;border:1px solid #dbe8ef;border-radius:16px;background:#f8fbfd;min-width:0}
+.td-seat strong{display:block;color:#25465a;margin-top:5px;overflow-wrap:anywhere}
+.td-seat small{color:#748796}
+.td-table-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.td-table-stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.td-stat{padding:8px 11px;background:#f4f9fc;border:1px solid #dce8ef;border-radius:99px;font-size:.75rem;font-weight:850;color:#496477}
+.td-target-wrap{margin:16px 0}
+.td-target-wrap label{font-size:.76rem;font-weight:850;letter-spacing:.07em;color:#60798a}
+.td-challenge-card{min-height:220px;margin:15px 0 18px}
+.td-challenge-card .td-card-text{max-width:600px}
+.td-play-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.td-play-actions .btn{padding:12px 10px;min-height:58px}
+.td-play-actions .btn.deny{background:linear-gradient(110deg,#d9434d,#e77c83)}
+.td-play-actions .btn.rebound{background:linear-gradient(110deg,#27966b,#65b9a0)}
+.td-hand{padding:15px;margin:16px 0;border:1px solid #dbe8ef;border-radius:18px;background:#f8fbfd}
+.td-hand-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.td-hand-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.td-hand-card{min-width:0;min-height:78px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;border-radius:12px;border:1px solid #cfe0e8;background:#fff;font-size:.68rem;font-weight:950;text-align:center;color:#426177;padding:6px 3px;overflow-wrap:anywhere}
+.td-hand-card.rebound{background:#effaf4;border-color:#b9dfcb;color:#21875e}
+.td-hand-card.deny{background:#fff1f1;border-color:#efc5c8;color:#c43e48}
+.td-hand-card.used{opacity:.28;filter:grayscale(1)}
+.td-event-feed{display:grid;gap:7px;margin-top:10px}
+.td-event{padding:10px 12px;border:1px solid #e0eaf0;background:#fbfdfe;border-radius:12px;color:#567082;font-size:.8rem;line-height:1.45}
+.td-event:first-child{border-color:#bfdfcf;background:#f0faf4;color:#285e47}
+.td-state-message{min-height:48px;padding:12px 14px;border-radius:14px;background:#eff7fb;border:1px solid #d5e6ee;color:#456578;font-size:.86rem;line-height:1.45}
+@media(max-width:520px){.td-seat-grid{grid-template-columns:1fr 1fr}.td-play-actions{grid-template-columns:1fr}.td-hand-cards{gap:5px}.td-hand-card{font-size:.58rem;min-height:70px}}
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand">TWO <span>PEAS</span> ✦</div><div style="display:flex;align-items:center;gap:8px"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 SOUND ON</button><div class="tag">ONE BRAINCELL CLUB 🧠</div></div></header><div class="floaties" aria-hidden="true"><i>💗</i><i>🫛</i><i>✨</i><i>💌</i></div>
@@ -179,22 +211,33 @@ body:before{opacity:.28;background-image:radial-gradient(#9bb6c8 .7px,transparen
 <div style="height:17px"></div><div class="actions"><button class="btn" id="create" style="flex:1">✨ CREATE MY ROOM</button></div>
 <div style="height:22px"></div><label class="tiny" for="room">HAVE AN INVITE CODE?</label><input class="field" id="room" maxlength="6" placeholder="TYPE 6-CHARACTER CODE" style="text-transform:uppercase;letter-spacing:.16em">
 <div class="actions"><button class="btn secondary" id="join" style="flex:1">🚪 JOIN THE ROOM</button></div>
-<div class="chaos-box td-entry"><strong>🃏 TRUTH OR DARE</strong><p>Take turns picking a card. One truth, one dare, zero boring moments.</p><button class="btn" id="truthDareStart">PLAY TRUTH OR DARE 💥</button></div><div class="chaos-box"><strong>🎲 THE CHAOS BUTTON</strong><div id="chaosPrompt">Need a little chaos? Get a random couple challenge.</div><button class="btn secondary" id="chaosButton" style="margin-top:11px">Surprise us 😂</button></div><div class="memory-shelf"><h3>📚 Your little memories</h3><div id="memoryList" class="tiny">Your completed games and achievements will appear here on this device.</div></div><p class="note">🔒 Your answers stay private until both players finish. Be honest. Or be chaotic. We support both.</p></section>
+<div class="chaos-box td-entry"><strong>🃏 TRUTH OR DARE TABLE</strong><p>Build a table for 2–4 people. Draw challenge cards, target anyone, and play your counters wisely.</p><div class="td-capacity"><label for="tdCapacity">HOW MANY PLAYERS?</label><select class="field" id="tdCapacity"><option value="2">2 players</option><option value="3">3 players</option><option value="4" selected>4 players</option></select></div><button class="btn" id="truthDareStart">CREATE A CARD TABLE 🃏</button></div><div class="chaos-box"><strong>🎲 THE CHAOS BUTTON</strong><div id="chaosPrompt">Need a little chaos? Get a random couple challenge.</div><button class="btn secondary" id="chaosButton" style="margin-top:11px">Surprise us 😂</button></div><div class="memory-shelf"><h3>📚 Your little memories</h3><div id="memoryList" class="tiny">Your completed games and achievements will appear here on this device.</div></div><p class="note">🔒 Your answers stay private until both players finish. Be honest. Or be chaotic. We support both.</p></section>
 <section class="card hidden" id="lobby"><div class="eyebrow">ROOM CREATED · INVITE YOUR PERSON</div><h2 style="margin-top:16px">Your room is ready! 🎉</h2><p class="sub">Send this secret code to your favourite human. They can enter it on the home screen to join your game.</p><div class="lobby-code" id="lobbyCode">------</div><div class="lobby-actions"><button class="btn" id="copyRoom">📋 COPY CODE</button><button class="btn secondary" id="shareRoom">💌 SHARE INVITE</button></div><div class="lobby-tip"><span style="font-size:1.35rem">🫛</span><span id="lobbyStatus">Connecting your room…</span></div><div id="roomPlayers" class="result-list" style="text-align:left;margin-top:15px"><div class="result-item">🟢 You · Connecting…<br>⚪ Partner · Waiting to join</div></div><div style="height:16px"></div><button class="btn secondary hidden" id="partnerReady" style="width:100%">I'M READY 🙋</button><button class="btn" id="startGame" style="width:100%" disabled>WAITING FOR YOUR PARTNER…</button><button class="btn secondary" id="cancelRoom" style="width:100%;margin-top:9px">← Back to home</button></section>
 <section class="card hidden" id="quiz"><div class="question-count" id="count"></div><div class="progress"><div class="bar" id="bar"></div></div><h2 class="question" id="question"></h2><div class="answers" id="answers"></div><div class="reaction-dock"><span class="reaction-label">SEND A REACTION</span><div class="reaction-buttons"><button type="button" class="reaction-btn" data-emoji="❤️">❤️</button><button type="button" class="reaction-btn" data-emoji="😂">😂</button><button type="button" class="reaction-btn" data-emoji="🥹">🥹</button><button type="button" class="reaction-btn" data-emoji="😘">😘</button><button type="button" class="reaction-btn" data-emoji="🙄">🙄</button><button type="button" class="reaction-btn" data-emoji="🫛">🫛</button></div><div id="reactionStatus" class="reaction-status" aria-live="polite">Your partner’s reactions will pop up here.</div></div><div class="status question-sync-status" id="quizSyncStatus">Choose your answer, then lock it in. You’ll move on together.</div><div class="row"><button class="btn secondary" id="back">← Back</button><button class="btn" id="next">Continue →</button></div><p class="note" id="quizNote">Pick the answer that feels most like you. There are no wrong answers (allegedly).</p></section>
-<section class="card hidden" id="truthDare">
-<div class="eyebrow">TWO PEAS · TRUTH OR DARE</div>
-<h2 style="margin-top:16px">Pick your chaos 🃏</h2>
-<p class="sub">Take turns. The player whose turn it is chooses Truth or Dare, then gets a card. Be playful, be honest, and keep every dare comfortable for both of you.</p>
-<div class="td-turn-panel"><div><div class="tiny">CURRENT TURN</div><strong id="tdTurn">Host</strong></div><div class="td-round" id="tdRound">TURN 1 · ROOM ------</div></div>
-<div class="td-card-stage"><div class="td-card back" id="tdCard"><div class="td-card-icon" id="tdCardIcon">🫛</div><div class="td-card-label" id="tdCardLabel">THE DECK IS READY</div><div class="td-card-text" id="tdCardText">Your next card is waiting…</div></div></div>
-<div class="td-choice-row"><button class="btn" id="tdTruth">💬 DRAW TRUTH</button><button class="btn" id="tdDare">⚡ DRAW DARE</button></div>
-<div class="status td-status" id="tdStatus" aria-live="polite">The host starts. Choose a card when it is your turn.</div>
-<div class="td-actions"><button class="btn" id="tdDone" disabled>DONE — PASS IT ➜</button><button class="btn secondary" id="tdSkip" disabled>SKIP THIS CARD</button></div>
-<p class="note">No pressure rule: either player can skip a card. Keep it fun, respectful, and comfortable.</p>
-<button class="btn secondary" id="tdExit" style="width:100%">← BACK TO HOME</button>
+<section class="card hidden" id="truthDareLobby">
+<div class="eyebrow">TWO PEAS · MULTIPLAYER TABLE</div><h2 style="margin-top:16px">Your table is ready 🃏</h2>
+<p class="sub">Share the room code. Players can join until the table reaches its chosen size. The host can start with two or more players.</p>
+<div class="td-lobby-code" id="tdLobbyCode">------</div>
+<div class="actions"><button class="btn" id="tdCopyCode">📋 COPY ROOM CODE</button><button class="btn secondary" id="tdShareCode">💌 SHARE INVITE</button></div>
+<div class="td-state-message" id="tdLobbyStatus">Waiting for players to join…</div><div class="td-seat-grid" id="tdLobbySeats"></div>
+<button class="btn" id="tdStartGame" style="width:100%" disabled>WAITING FOR PLAYERS…</button>
+<button class="btn secondary" id="tdLobbyLeave" style="width:100%;margin-top:9px">← BACK TO HOME</button>
 </section>
-<section class="card hidden" id="waiting"><h2>Answers locked in 🔒</h2><p class="sub">Your answers are submitted. Now we wait for your favourite human to finish their mission.</p><div class="status" id="waitStatus">Checking for your partner…</div><p class="note">This page checks for the other submission automatically. You can leave it open.</p></section>
+<section class="card hidden" id="truthDare">
+<div class="eyebrow">TWO PEAS · THE CARD TABLE</div>
+<div class="td-table-top"><h2 style="margin:14px 0 4px">Truth or Dare 🃏</h2><span class="profile-chip" id="tdRoomBadge">ROOM ------</span></div>
+<div class="td-seat-grid" id="tdPlayers"></div>
+<div class="td-turn-panel"><div><div class="tiny">CURRENT TURN</div><strong id="tdTurn">Player 1</strong></div><div class="td-round" id="tdRound">TURN 1</div></div>
+<div class="td-table-stats"><span class="td-stat" id="tdDeckCount">50 challenge cards</span><span class="td-stat" id="tdDiscardCount">0 discarded</span><span class="td-stat">2–4 players</span></div>
+<div id="tdDrawPanel"><div class="td-target-wrap"><label for="tdTarget">CHOOSE WHO TO CHALLENGE</label><select class="field" id="tdTarget"></select></div>
+<div class="td-choice-row"><button class="btn" id="tdTruth">💬 PLAY TRUTH</button><button class="btn" id="tdDare">⚡ PLAY DARE</button></div></div>
+<div class="td-card-stage"><div class="td-card back td-challenge-card" id="tdChallengeCard"><div class="td-card-icon" id="tdChallengeIcon">🫛</div><div class="td-card-label" id="tdChallengeLabel">THE TABLE IS READY</div><div class="td-card-text" id="tdChallengeText">The active challenge will appear here.</div></div></div>
+<div class="td-state-message" id="tdGameStatus">Waiting for the first card…</div>
+<div class="td-play-actions hidden" id="tdResponseActions"><button class="btn" id="tdAccept">✅ ACCEPT & COMPLETE</button><button class="btn rebound" id="tdRebound">↩️ REBOUND</button><button class="btn deny" id="tdDeny">🚫 DENY</button></div>
+<div class="td-hand"><div class="td-hand-title"><strong>Your five counter cards</strong><span class="tiny" id="tdHandCount">5 remaining</span></div><div class="td-hand-cards" id="tdHandCards"></div><p class="note">Rebound sends a challenge back once. Deny blocks it. Used cards leave your hand.</p></div>
+<div class="memory-shelf"><h3>📜 Table activity</h3><div class="td-event-feed" id="tdEvents"></div></div>
+<button class="btn secondary" id="tdLeave" style="width:100%;margin-top:14px">← LEAVE TABLE</button>
+</section><section class="card hidden" id="waiting"><h2>Answers locked in 🔒</h2><p class="sub">Your answers are submitted. Now we wait for your favourite human to finish their mission.</p><div class="status" id="waitStatus">Checking for your partner…</div><p class="note">This page checks for the other submission automatically. You can leave it open.</p></section>
 <section class="card hidden" id="results"><h2>The results are in 👀</h2><p class="sub">A completely unofficial measurement of how similarly your two braincells operate.</p><div class="score" id="score">—</div><div class="tiny">compatibility vibes</div><div id="achievementList"></div><div class="result-list" id="resultList"></div><div class="actions"><button class="btn" id="copy">Copy results 📋</button><button class="btn secondary" id="restart">Back home</button></div></section>
 <section class="card hidden" id="admin"><h2>Admin corner 🛠️</h2><p class="sub">Sign in with the admin account to view submissions.</p><input class="field" id="email" type="email" placeholder="Admin email"><input class="field" id="password" type="password" placeholder="Password"><div class="actions"><button class="btn" id="signIn">Sign in</button><button class="btn secondary" id="signUp">Create account</button><button class="btn secondary" id="loadAdmin">Load submissions</button></div><div class="status" id="adminStatus" style="margin-top:15px">Admin access is restricted to accounts granted the admin role.</div><div id="adminData"></div><p class="note">Admin account must be approved in the Supabase database before it can view submissions. Never share your password.</p></section>
 </main><footer class="footer">Made for two people and at least half a braincell each. ✦</footer></div>
@@ -202,18 +245,32 @@ body:before{opacity:.28;background-image:radial-gradient(#9bb6c8 .7px,transparen
 <script>
 (()=>{const SUPABASE_URL='https://iyrgaowgxvysnvfamnsi.supabase.co',ANON_KEY='sb_publishable_09clOwlhlf04xthO1paH_Q_mhE0OnPZ',FUNCTION_URL=SUPABASE_URL+'/functions/v1/couple-game';
 const questions=[['What is the ideal lazy day?',['Stay in, snacks and movies','Go on a spontaneous adventure','Sleep until further notice','A little bit of everything']],['Who is more likely to start laughing at the wrong time?',['Me, obviously','My partner','Both of us','Neither — we are serious adults']],['Pick a perfect date:',['Food and a long conversation','Games and friendly competition','A walk somewhere pretty','Surprise me']],['When plans go wrong, you usually…',['Make a new plan','Laugh and improvise','Get mildly dramatic','Ask for food first']],['Which gift hits hardest?',['Something thoughtful','Something useful','An experience together','A handwritten note']],['Your communication style is…',['Talk it out immediately','Need a little time first','Send memes until words return','Depends on the day']],['Choose your shared superpower:',['Read each other’s minds','Always find good food','Make boring days fun','Never run out of jokes']],['What matters most in a relationship?',['Trust and honesty','Quality time','Affection and appreciation','All of the above']],['If you had a free weekend, you would…',['Travel somewhere','Stay home together','Explore your town','Decide at the last minute']],['Who is more stubborn?',['Me','My partner','We are equally impossible','We prefer the term determined']],['Pick a couple nickname vibe:',['Cute and wholesome','Absolutely ridiculous','Cool and mysterious','We do not need one']],['What should happen after this quiz?',['Compare every answer','Tease each other kindly','Plan a date','All three, obviously']] ,['What is your ideal way to spend a rainy afternoon?',['Blanket, snacks and a movie','Go out anyway','Cook something together','Nap and ignore the weather']],['Which tiny thing makes you feel most loved?',['A thoughtful message','A warm hug','Someone remembering details','Quality time without distractions']],['You both get lost in a new city. What happens?',['Turn it into an adventure','One navigates, one panics','Ask someone for directions','Find food first']],['Choose a dream holiday together.',['Beach and sunshine','Mountains and nature','Busy city exploration','Cosy cabin getaway']],['Who is most likely to steal the blanket?',['Me','My partner','Both of us','We negotiate like diplomats']],['What would your couple theme song sound like?',['Soft and romantic','Loud and chaotic','A nostalgic classic','A song nobody understands']],['How should a disagreement end?',['Talk it through calmly','Take a breather then reconnect','A hug and honest words','A silly joke after the serious bit']],['Pick a midnight snack.',['Chips and something crunchy','Something sweet','Leftovers, obviously','Whatever is available']],['What would you build together if you had a free weekend?',['A blanket fort','A gaming setup','A garden or little project','A very ambitious meal']],['Which game-show team role fits you?',['The strategist','The chaotic wildcard','The encourager','The one pressing random buttons']],['What is the best kind of surprise?',['A planned date','A small thoughtful gift','An unexpected visit','A funny message at the right time']],['Your partner has had a rough day. Your move?',['Listen and let them vent','Bring food or a treat','Give them space but check in','Make them laugh']],['Pick a pet you would adopt together.',['A goofy dog','A sleepy cat','A tiny rabbit','A whole zoo, apparently']],['Which home vibe would you choose?',['Cosy and warm','Bright and minimal','Colourful and playful','A little bit of everything']],['You have one hour together and no plans.',['Go for a walk','Make something tasty','Play a game','Talk about absolutely everything']],['What would you do with an unexpected cash prize?',['Save it for the future','Plan a trip','Treat ourselves','Split it between sensible and silly']],['Who would be better at planning a surprise party?',['Me','My partner','A joint operation','Neither, we would reveal it accidentally']],['Choose a superpower for date night.',['Teleport anywhere','Pause time','Understand every language','Summon the perfect meal']],['What is your favourite kind of conversation?',['Deep talks about life','Random silly theories','Sharing the day','Dreaming up future plans']],['How competitive are you when playing games together?',['Friendly, no pressure','I must win 😤','I pretend not to care','We both get ridiculously invested']],['Pick a spontaneous mini-adventure.',['Watch the sunset somewhere new','Try a random café','Take a scenic route','Explore a place neither knows']],['Which message would make you smile most?',['Thinking of you ❤️','Look what reminded me of you','When can I see you?','I saved you the last bite']],['What is your ideal morning together?',['Slow breakfast','A walk and fresh air','Coffee and conversation','Sleep in, no alarms']],['You are cooking together. What is the dynamic?',['Perfect teamwork','One cooks, one taste-tests','A little mess, lots of laughs','Ordering food halfway through']],['What should always be part of a good date?',['Genuine conversation','Lots of laughter','Feeling present together','A little surprise']],['Which challenge would you win as a duo?',['Trivia and memory','Cooking under pressure','Puzzle solving','Making each other laugh']],['What is one thing you would love to learn together?',['A new language','Dancing','A creative skill','A sport or outdoor activity']],['Choose a silly couple tradition.',['Matching socks on Fridays','Rating snacks dramatically','A weekly photo together','Inventing ridiculous awards']]];
-let playerName='',roomCode='',slot='',roomMode='quiz',index=0,chosen=Array(questions.length).fill(null),poller=null,accessToken=null,soundOn=true,audioCtx=null,roomChannel=null,roomPresence=[],isReady=false,roomStarted=false,localStart=false,questionReady=false,partnerQuestionReady=false,advancingQuestion=false,continueReady=false,partnerContinueReady=false,atBreak=false,tdTurnSlot='partner_a',tdRound=1,tdCard=null,tdUsedCards=[];const challenges=['Give your partner a ridiculous compliment.','Who would survive longer in a zombie movie? Defend your answer.','Invent a dramatic nickname for each other.','Send a voice note saying something in your best villain voice.','Guess your partner’s current snack craving.','Describe your relationship using only three emojis.','Who is more likely to laugh during a serious moment?','Plan a dream date with a tiny budget.'];const $=id=>document.getElementById(id);const show=id=>['home','lobby','quiz','truthDare','waiting','results','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==id));const randomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[v%32]).join('');
+let playerName='',roomCode='',slot='',roomMode='quiz',index=0,chosen=Array(questions.length).fill(null),poller=null,accessToken=null,soundOn=true,audioCtx=null,roomChannel=null,roomPresence=[],isReady=false,roomStarted=false,localStart=false,questionReady=false,partnerQuestionReady=false,advancingQuestion=false,continueReady=false,partnerContinueReady=false,atBreak=false,tdTurnSlot='partner_a',tdRound=1,tdCard=null,tdUsedCards=[],tdPlayerKey='',tdState=null,tdRoomChannel=null,tdSyncTimer=null,tdBusy=false;const challenges=['Give your partner a ridiculous compliment.','Who would survive longer in a zombie movie? Defend your answer.','Invent a dramatic nickname for each other.','Send a voice note saying something in your best villain voice.','Guess your partner’s current snack craving.','Describe your relationship using only three emojis.','Who is more likely to laugh during a serious moment?','Plan a dream date with a tiny budget.'];const $=id=>document.getElementById(id);const show=id=>['home','lobby','quiz','truthDareLobby','truthDare','waiting','results','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==id));const randomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[v%32]).join('');
 function sfx(kind='tap'){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=audioCtx||new C();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),now=audioCtx.currentTime;const tones={tap:[520,.055,'sine'],create:[660,.11,'triangle'],join:[440,.09,'sine'],win:[740,.12,'triangle'],select:[580,.045,'sine']};const t=tones[kind]||tones.tap;o.type=t[2];o.frequency.setValueAtTime(t[0],now);o.frequency.exponentialRampToValueAtTime(t[0]*1.35,now+t[1]);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.055,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+t[1]);o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+t[1]+.02)}catch(e){}}
 async function callFunction(body,token){const headers={'Content-Type':'application/json','apikey':ANON_KEY};if(token)headers.Authorization='Bearer '+token;const response=await fetch(FUNCTION_URL,{method:'POST',headers,body:JSON.stringify(body)});const data=await response.json().catch(()=>({error:'The server returned an unreadable response.'}));if(!response.ok)throw new Error(data.error||data.message||('Request failed ('+response.status+')'));return data}
 function enterQuiz(name,code,playerSlot){playerName=name.trim();roomCode=code.toUpperCase();slot=playerSlot;index=0;chosen=Array(questions.length).fill(null);questionReady=false;partnerQuestionReady=false;advancingQuestion=false;renderQuestion();show('quiz');sfx(playerSlot==='partner_a'?'create':'join')}
 function renderQuestion(){atBreak=false;$('question').classList.remove('hidden');$('answers').classList.remove('hidden');$('reaction-dock')?.classList.remove('hidden');$('quizSyncStatus').classList.remove('hidden');const q=questions[index];$('count').textContent='QUESTION '+(index+1)+' OF 12 · BONUS ROUND '+(index>11?index-11:0)+' · ROOM '+roomCode;$('bar').style.width=((index+1)/questions.length*100)+'%';$('question').textContent=q[0];$('answers').innerHTML='';q[1].forEach((answer,i)=>{const b=document.createElement('button');b.className='choice'+(chosen[index]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'. '+answer;b.disabled=questionReady;b.onclick=()=>{if(questionReady)return;chosen[index]=i;sfx('select');renderQuestion()};$('answers').appendChild(b)});$('back').classList.add('hidden');$('next').disabled=questionReady;$('next').textContent=questionReady?(partnerQuestionReady?'Both ready…':'Waiting for your partner…'):(index===questions.length-1?'Lock final answer 🔒':'Lock answer & wait 🔒');$('quizSyncStatus').textContent=questionReady?(partnerQuestionReady?'Both answers locked. Moving together…':'Answer locked! Your partner is still choosing…'):'Choose your answer, then lock it in. You’ll move on together.';$('quizSyncStatus').classList.toggle('partner-locked',partnerQuestionReady&&!questionReady)}
-function createRoom(mode='quiz'){const n=$('name').value.trim();if(!n)return alert('Add your name first 🙂');playerName=n;roomMode=mode;saveProfile();roomCode=randomCode();slot='partner_a';isReady=true;roomStarted=false;localStart=false;$('lobbyCode').textContent=roomCode;$('partnerReady').classList.add('hidden');$('startGame').classList.remove('hidden');$('startGame').disabled=true;$('startGame').textContent='WAITING FOR YOUR PARTNER…';history.replaceState({},'',location.pathname+'?room='+roomCode);show('lobby');connectRoomPresence();sfx('create')};$('create').onclick=()=>createRoom('quiz');$('truthDareStart').onclick=()=>createRoom('truth-dare');
+function createRoom(mode='quiz'){const n=$('name').value.trim();if(!n)return alert('Add your name first 🙂');playerName=n;roomMode=mode;saveProfile();roomCode=randomCode();slot='partner_a';isReady=true;roomStarted=false;localStart=false;$('lobbyCode').textContent=roomCode;$('partnerReady').classList.add('hidden');$('startGame').classList.remove('hidden');$('startGame').disabled=true;$('startGame').textContent='WAITING FOR YOUR PARTNER…';history.replaceState({},'',location.pathname+'?room='+roomCode);show('lobby');connectRoomPresence();sfx('create')};$('create').onclick=()=>createRoom('quiz');$('truthDareStart').onclick=()=>createTruthDareTable();
 $('copyRoom').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);$('copyRoom').textContent='COPIED! ✓';sfx('win')}catch(e){alert('Your room code is '+roomCode)}};
 $('shareRoom').onclick=async()=>{const url=location.origin+location.pathname+'?room='+roomCode;const data={title:'Join my TWO PEAS room 🫛',text:'I made a room on TWO PEAS. Join me with code '+roomCode+' 💌',url};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.text+' '+url);$('shareRoom').textContent='INVITE COPIED ✓'}sfx('win')}catch(e){}};
 $('partnerReady').onclick=async()=>{isReady=true;$('partnerReady').disabled=true;$('partnerReady').textContent='READY! ✓';if(roomChannel)await roomChannel.track({name:playerName,avatar:$('avatar').value,slot,ready:true,started:false});renderRoomPresence()};
 $('startGame').onclick=async()=>{if(slot==='partner_a'){if(!roomPresence.some(p=>p.slot==='partner_b'&&p.ready))return;roomStarted=true;localStart=true;if(roomChannel)await roomChannel.send({type:'broadcast',event:'start',payload:{started:true,mode:roomMode}});if(roomMode==='truth-dare')enterTruthDare();else enterQuiz(playerName,roomCode,'partner_a');history.replaceState({},'',location.pathname+'?room='+roomCode)}};
 $('cancelRoom').onclick=()=>{history.replaceState({},'',location.pathname);show('home')};
-$('join').onclick=()=>{const n=$('name').value.trim(),c=$('room').value.trim().toUpperCase();if(!n)return alert('Add your name first 🙂');if(!/^[A-Z0-9]{6}$/.test(c))return alert('Enter a valid 6-character room code.');saveProfile();playerName=n;saveProfile();roomCode=c;roomMode='quiz';slot='partner_b';isReady=false;roomStarted=false;localStart=false;$('lobbyCode').textContent=roomCode;$('partnerReady').classList.remove('hidden');$('partnerReady').disabled=false;$('partnerReady').textContent="I'M READY 🙋";$('startGame').classList.add('hidden');history.replaceState({},'',location.pathname+'?room='+roomCode);show('lobby');connectRoomPresence();sfx('join')};
+$('join').onclick=async()=>{
+ const n=$('name').value.trim(),c=$('room').value.trim().toUpperCase();
+ if(!n)return alert('Add your name first 🙂');
+ if(!/^[A-Z0-9]{6}$/.test(c))return alert('Enter a valid 6-character room code.');
+ saveProfile();playerName=n;roomCode=c;
+ try{
+  const key=tdPlayerKeyFor(c);
+  const result=await tdCall('td_join',{roomCode:c,playerKey:key,playerName:n,avatar:$('avatar').value});
+  if(!result.notFound){tdPlayerKey=key;tdState=result.game;history.replaceState({},'',location.pathname+'?room='+c);await connectTdChannel();show('truthDareLobby');renderTdLobby();sfx('join');return}
+ }catch(e){alert(e.message);return}
+ roomMode='quiz';slot='partner_b';isReady=false;roomStarted=false;localStart=false;
+ $('lobbyCode').textContent=roomCode;$('partnerReady').classList.remove('hidden');$('partnerReady').disabled=false;
+ $('partnerReady').textContent="I'M READY 🙋";$('startGame').classList.add('hidden');
+ history.replaceState({},'',location.pathname+'?room='+roomCode);show('lobby');connectRoomPresence();sfx('join')
+};
 $('soundToggle').onclick=()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊 SOUND ON':'🔇 SOUND OFF';$('soundToggle').setAttribute('aria-pressed',String(soundOn));if(soundOn)sfx('tap')};
 $('back').onclick=()=>{if(index>0){index--;renderQuestion()}};
 async function finishQuiz(){const btn=$('next');btn.disabled=true;btn.textContent='Submitting…';try{const result=await callFunction({action:'submit',roomCode,playerSlot:slot,playerName,answers:Object.fromEntries(chosen.map((v,i)=>['q'+(i+1),v]))});$('waitStatus').textContent=result.bothSubmitted?'Both players are in. Loading the reveal…':'Submission saved! Share room code '+roomCode+' with your partner.';show('waiting');startPolling()}catch(e){questionReady=false;partnerQuestionReady=false;advancingQuestion=false;alert('Could not submit: '+e.message);renderQuestion()}}
@@ -307,52 +364,140 @@ const dareCards=[
 "Name five things you like in ten seconds.",
 "Turn your last snack into a dramatic restaurant review."
 ];
-function tdName(who){const p=roomPresence.find(x=>x.slot===who);return p?.name||(who===slot?playerName:(who==='partner_a'?'Host':'Partner'))}
-function renderTruthDare(){
- const mine=tdTurnSlot===slot;
- $('tdTurn').textContent=tdName(tdTurnSlot)+(mine?' · YOU':' · PARTNER');
- $('tdRound').textContent='TURN '+tdRound+' · ROOM '+roomCode;
- $('tdTruth').disabled=!mine||!!tdCard;$('tdDare').disabled=!mine||!!tdCard;
- $('tdDone').disabled=!mine||!tdCard;$('tdSkip').disabled=!mine||!tdCard;
- $('tdDone').classList.toggle('hidden',!tdCard||!mine);$('tdSkip').classList.toggle('hidden',!tdCard||!mine);
- if(tdCard){
-  $('tdCard').className='td-card '+tdCard.type;
-  $('tdCardIcon').textContent=tdCard.type==='truth'?'💬':'⚡';
-  $('tdCardLabel').textContent=tdCard.type==='truth'?'TRUTH CARD':'DARE CARD';
-  $('tdCardText').textContent=tdCard.text;
-  $('tdStatus').textContent=mine?(tdCard.type==='truth'?'Your turn: answer honestly. Keep it real 😌':'Your turn: complete the dare. We believe in you 😭'):(tdName(tdTurnSlot)+' is up. Let them cook 👀');
- }else{
-  $('tdCard').className='td-card back';
-  $('tdCardIcon').textContent=mine?'🃏':'⏳';
-  $('tdCardLabel').textContent=mine?'YOUR TURN TO DRAW':'WAITING FOR YOUR PARTNER';
-  $('tdCardText').textContent=mine?'Choose Truth or Dare to reveal your card.':'The next card will appear here when '+tdName(tdTurnSlot)+' draws.';
-  $('tdStatus').textContent=mine?'Pick the card that matches your mood.':'It is '+tdName(tdTurnSlot)+'’s turn. Get ready…';
+
+function tdPlayerKeyFor(code){
+ const keyName='twopeas_td_key_'+code;
+ try{let key=localStorage.getItem(keyName);if(!key){key=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem(keyName,key)}return key}
+ catch(e){return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')}
+}
+async function tdCall(action,extra={}){
+ const response=await fetch(FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':ANON_KEY},body:JSON.stringify({action,roomCode,...extra})});
+ const data=await response.json().catch(()=>({error:'The game server returned an unreadable response.'}));
+ if(!response.ok)throw new Error(data.error||'The game request failed.');
+ return data;
+}
+async function createTruthDareTable(){
+ const n=$('name').value.trim();if(!n)return alert('Add your player name first 🙂');
+ playerName=n;saveProfile();roomCode=randomCode();tdPlayerKey=tdPlayerKeyFor(roomCode);
+ try{
+  const result=await tdCall('td_create',{roomCode,playerKey:tdPlayerKey,playerName:n,avatar:$('avatar').value,maxPlayers:Number($('tdCapacity').value)});
+  tdState=result.game;history.replaceState({},'',location.pathname+'?room='+roomCode);
+  await connectTdChannel();show('truthDareLobby');renderTdLobby();sfx('create');
+ }catch(e){alert('Could not create the table: '+e.message)}
+}
+async function connectTdChannel(){
+ if(tdRoomChannel){try{await tdRoomChannel.unsubscribe()}catch(e){}}
+ if(tdSyncTimer)clearInterval(tdSyncTimer);
+ const client=window.supabase.createClient(SUPABASE_URL,ANON_KEY);
+ tdRoomChannel=client.channel('twopeas-td-'+roomCode);
+ tdRoomChannel.on('broadcast',{event:'refresh'},()=>loadTdState());
+ tdRoomChannel.subscribe(status=>{
+  if(status==='SUBSCRIBED'){loadTdState();if(tdSyncTimer)clearInterval(tdSyncTimer);tdSyncTimer=setInterval(()=>loadTdState(),4500)}
+ });
+}
+async function loadTdState(){
+ if(!tdPlayerKey||!roomCode)return;
+ try{
+  const result=await tdCall('td_state',{playerKey:tdPlayerKey});
+  if(result.game){
+   tdState=result.game;
+   if(tdState.status==='playing')show('truthDare');else show('truthDareLobby');
+   if(tdState.status==='playing')renderTdGame();else renderTdLobby();
+  }
+ }catch(e){const status=$('tdGameStatus');if(status)status.textContent=e.message}
+}
+async function tdRefreshOthers(){
+ if(tdRoomChannel){try{await tdRoomChannel.send({type:'broadcast',event:'refresh',payload:{version:tdState?.version||0}})}catch(e){}}
+}
+async function tdAction(action,extra={}){
+ if(tdBusy)return;tdBusy=true;
+ try{
+  const result=await tdCall(action,{playerKey:tdPlayerKey,...extra});
+  tdState=result.game;if(tdState.status==='playing'){show('truthDare');renderTdGame()}else{show('truthDareLobby');renderTdLobby()}
+  await tdRefreshOthers();
+ }catch(e){
+  if(e.message.toLowerCase().includes('another move')||e.message.toLowerCase().includes('changed at the same time'))await loadTdState();
+  else $('tdGameStatus').textContent=e.message;
+ }finally{tdBusy=false}
+}
+function tdGetPlayer(playerSlot){return tdState?.players?.find(p=>p.slot===playerSlot)}
+function tdPlayerLabel(p){return p?(p.avatar||'🫛')+' '+p.name:'Waiting for player'}
+function renderTdSeats(containerId){
+ const container=$(containerId);container.innerHTML='';
+ for(let seat=1;seat<=tdState.maxPlayers;seat++){
+  const p=tdGetPlayer(seat),node=document.createElement('div');node.className='td-seat';
+  node.innerHTML='<span class="tiny">SEAT '+seat+'</span><strong>'+escapeText(p?tdPlayerLabel(p):'🪑 Open seat')+'</strong><small>'+(p?(p.slot===tdState.yourSlot?'YOU · ':'')+p.score+' completed':'Waiting for a player')+'</small>';
+  container.appendChild(node);
  }
 }
-function applyTruthDareCard(payload){
- tdCard=payload;const key=payload.type+':'+payload.index;if(!tdUsedCards.includes(key))tdUsedCards.push(key);
- renderTruthDare();$('tdCard').classList.remove('flipping');void $('tdCard').offsetWidth;$('tdCard').classList.add('flipping');sfx('win');
+function renderTdLobby(){
+ if(!tdState)return;
+ $('tdLobbyCode').textContent=tdState.roomCode;
+ $('tdLobbyStatus').textContent=tdState.players.length+' of '+tdState.maxPlayers+' players joined. '+(tdState.players.length>=2?'The host can start whenever everyone is ready.':'Share the invite and wait for at least one more player.');
+ renderTdSeats('tdLobbySeats');
+ const host=tdState.yourSlot===1,canStart=host&&tdState.players.length>=2;
+ $('tdStartGame').classList.toggle('hidden',!host);
+ $('tdStartGame').disabled=!canStart||tdBusy;
+ $('tdStartGame').textContent=tdBusy?'STARTING…':canStart?'START GAME WITH '+tdState.players.length+' PLAYERS 🚀':'WAITING FOR AT LEAST 2 PLAYERS…';
 }
-async function drawTruthDare(type){
- if(tdTurnSlot!==slot||tdCard)return;
- const deck=type==='truth'?truthCards:dareCards;let available=deck.map((_,i)=>i).filter(i=>!tdUsedCards.includes(type+':'+i));
- if(!available.length){tdUsedCards=tdUsedCards.filter(x=>!x.startsWith(type+':'));available=deck.map((_,i)=>i)}
- const index=available[Math.floor(Math.random()*available.length)];
- const payload={type,index,text:deck[index],by:slot,round:tdRound};
- applyTruthDareCard(payload);
- if(roomChannel){try{await roomChannel.send({type:'broadcast',event:'td-card',payload})}catch(e){$('tdStatus').textContent='Card shown here, but sync had a hiccup. Check your connection.'}}
+function renderTdGame(){
+ if(!tdState)return;
+ $('tdRoomBadge').textContent='ROOM '+tdState.roomCode;
+ $('tdTurn').textContent=tdGetPlayer(tdState.currentTurn)?.name||'Player '+tdState.currentTurn;
+ $('tdRound').textContent='TURN '+tdState.turnNumber+(tdState.currentTurn===tdState.yourSlot?' · YOUR MOVE':' · WAITING');
+ $('tdDeckCount').textContent=tdState.deckCount+' cards left';$('tdDiscardCount').textContent=tdState.discardCount+' discarded';
+ renderTdSeats('tdPlayers');
+ const challenge=tdState.activeChallenge,myTurn=tdState.currentTurn===tdState.yourSlot,isTarget=challenge&&challenge.targetSlot===tdState.yourSlot;
+ $('tdDrawPanel').classList.toggle('hidden',!myTurn||!!challenge);
+ const targetSelect=$('tdTarget');targetSelect.innerHTML='';
+ tdState.players.filter(p=>p.slot!==tdState.yourSlot).forEach(p=>{const opt=document.createElement('option');opt.value=String(p.slot);opt.textContent=tdPlayerLabel(p);targetSelect.appendChild(opt)});
+ if(challenge){
+  $('tdChallengeCard').className='td-card td-challenge-card '+challenge.type;
+  $('tdChallengeIcon').textContent=challenge.type==='truth'?'💬':'⚡';
+  $('tdChallengeLabel').textContent=challenge.type.toUpperCase()+' · '+(challenge.reboundUsed?'REBOUNDED ONCE':'CHALLENGE');
+  $('tdChallengeText').textContent=challenge.text;
+  $('tdGameStatus').textContent=tdGetPlayer(challenge.challengerSlot)?.name+' challenged '+tdGetPlayer(challenge.targetSlot)?.name+'. '+(isTarget?'It is your choice: accept, rebound or deny.':'Waiting for '+(tdGetPlayer(challenge.targetSlot)?.name||'the target')+' to respond.');
+ }else{
+  $('tdChallengeCard').className='td-card back td-challenge-card';
+  $('tdChallengeIcon').textContent=myTurn?'🃏':'⏳';
+  $('tdChallengeLabel').textContent=myTurn?'YOUR TURN TO PLAY':'TABLE IS WAITING';
+  $('tdChallengeText').textContent=myTurn?'Pick a player, then play Truth or Dare.':'The next challenge will appear here.';
+  $('tdGameStatus').textContent=myTurn?'Choose any other player and challenge them.':'Waiting for '+(tdGetPlayer(tdState.currentTurn)?.name||'the next player')+' to play.';
+ }
+ $('tdResponseActions').classList.toggle('hidden',!isTarget);
+ const hand=tdState.yourHand||[],rebound=hand.filter(x=>x==='rebound').length,deny=hand.filter(x=>x==='deny').length;
+ $('tdRebound').disabled=!isTarget||!rebound||challenge?.reboundUsed||tdBusy;
+ $('tdDeny').disabled=!isTarget||!deny||tdBusy;$('tdAccept').disabled=!isTarget||tdBusy;
+ $('tdHandCards').innerHTML='';
+ for(let i=0;i<5;i++){
+  const type=hand[i],el=document.createElement('div');el.className='td-hand-card '+(type||'used');
+  el.innerHTML=type?(type==='rebound'?'↩️<strong>REBOUND</strong>':'🚫<strong>DENY</strong>'):'✦<strong>USED</strong>';
+  $('tdHandCards').appendChild(el);
+ }
+ $('tdHandCount').textContent=hand.length+' remaining · '+rebound+' rebound · '+deny+' deny';
+ $('tdEvents').innerHTML='';
+ (tdState.events||[]).forEach(evt=>{const el=document.createElement('div');el.className='td-event';el.textContent=evt.text;$('tdEvents').appendChild(el)});
+ if(!tdState.events?.length)$('tdEvents').textContent='The first card is waiting to be played.';
 }
-function advanceTruthDareTurn(){tdTurnSlot=tdTurnSlot==='partner_a'?'partner_b':'partner_a';tdRound++;tdCard=null;renderTruthDare();sfx('join')}
-async function finishTruthDareTurn(action){
- if(tdTurnSlot!==slot||!tdCard)return;
- const payload={by:slot,round:tdRound,action};
- advanceTruthDareTurn();
- if(roomChannel){try{await roomChannel.send({type:'broadcast',event:'td-next',payload})}catch(e){$('tdStatus').textContent='Your turn moved on here, but the partner sync failed.'}}
+async function tdDraw(type){
+ const targetSlot=Number($('tdTarget').value);if(!targetSlot)return;
+ $('tdGameStatus').textContent='Drawing your '+type+' card…';await tdAction('td_draw',{cardType:type,targetSlot});
 }
-function enterTruthDare(){tdTurnSlot='partner_a';tdRound=1;tdCard=null;tdUsedCards=[];renderTruthDare();show('truthDare');sfx('create')}
-$('tdTruth').onclick=()=>drawTruthDare('truth');$('tdDare').onclick=()=>drawTruthDare('dare');
-$('tdDone').onclick=()=>finishTruthDareTurn('done');$('tdSkip').onclick=()=>finishTruthDareTurn('skip');
-$('tdExit').onclick=async()=>{if(roomChannel){try{await roomChannel.unsubscribe()}catch(e){}roomChannel=null}history.replaceState({},'',location.pathname);show('home')};
+async function tdRespond(response){
+ $('tdGameStatus').textContent=response==='accept'?'Challenge accepted. Complete it!':response==='rebound'?'Sending it back…':'Using a Deny card…';
+ await tdAction('td_respond',{response});
+}
+$('tdStartGame').onclick=()=>tdAction('td_start');
+$('tdCopyCode').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);$('tdCopyCode').textContent='COPIED ✓'}catch(e){alert('Room code: '+roomCode)}};
+$('tdShareCode').onclick=async()=>{const url=location.origin+location.pathname+'?room='+roomCode;const payload={title:'Join my TWO PEAS card table 🃏',text:'Join my Truth or Dare table with code '+roomCode,url};try{if(navigator.share)await navigator.share(payload);else{await navigator.clipboard.writeText(payload.text+' '+url);$('tdShareCode').textContent='INVITE COPIED ✓'}}catch(e){}};
+$('tdTruth').onclick=()=>tdDraw('truth');$('tdDare').onclick=()=>tdDraw('dare');
+$('tdAccept').onclick=()=>tdRespond('accept');$('tdRebound').onclick=()=>tdRespond('rebound');$('tdDeny').onclick=()=>tdRespond('deny');
+async function leaveTdTable(){
+ if(tdSyncTimer)clearInterval(tdSyncTimer);tdSyncTimer=null;
+ if(tdRoomChannel){try{await tdRoomChannel.unsubscribe()}catch(e){}tdRoomChannel=null}
+ tdState=null;tdPlayerKey='';history.replaceState({},'',location.pathname);show('home');
+}
+$('tdLobbyLeave').onclick=leaveTdTable;$('tdLeave').onclick=leaveTdTable;
 
 function showReaction(emoji){const el=document.createElement('div');el.className='reaction-pop';el.textContent=emoji;document.body.appendChild(el);setTimeout(()=>el.remove(),1450)}
 document.querySelectorAll('.reaction-btn').forEach(btn=>btn.addEventListener('click',async()=>{const emoji=btn.dataset.emoji;showReaction(emoji);$('reactionStatus').textContent='You sent '+emoji;if(roomChannel)try{await roomChannel.send({type:'broadcast',event:'reaction',payload:{emoji,slot}})}catch(e){$('reactionStatus').textContent='Could not send reaction. Check connection.'}sfx('tap')}));
