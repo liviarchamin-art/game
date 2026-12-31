@@ -731,7 +731,7 @@ async function tdAskCustomQuestion(){
  const slot=(tdState?.questionSlots||[]).findIndex(Boolean);
  if(slot<0){$('tdGameStatus').textContent='No Question cards are available right now.';return}
  await tdDraw('truth',{questionSlot:slot,customQuestion});
- if(!tdState?.activeChallenge)$('tdCustomQuestion').value='';
+ if(tdState?.activeChallenge)$('tdCustomQuestion').value='';
 }
 async function tdRespond(response){
  const payload={response};
