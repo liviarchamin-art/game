@@ -373,9 +373,31 @@ a{color:#9bdcc2}
 .td-chat-line{animation:chatPop .2s ease both}@keyframes chatPop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.td-social-panel{border-radius:16px}.td-audio-settings{align-items:stretch}.td-audio-settings label{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.td-chat-line{animation:none}}
+/* Theme switch and quick reactions */
+.td-reaction-bar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 8px}
+.td-reaction-bar button{border:1px solid #dce8ef;background:#fff;border-radius:11px;min-width:39px;min-height:37px;font:inherit;cursor:pointer;transition:transform .15s,background .15s}
+.td-reaction-bar button:hover{transform:translateY(-2px);background:#effaf4}
+#themeToggle{white-space:nowrap}
+body.light-theme{color:#20394b;background:radial-gradient(ellipse at 8% 4%,#e5f5ff 0,transparent 34%),radial-gradient(ellipse at 94% 12%,#e6f7ed 0,transparent 31%),linear-gradient(145deg,#fff,#f4faff 58%,#f1faf5);background-attachment:fixed}
+.light-theme:before{opacity:.25;background-image:radial-gradient(#9bb6c8 .7px,transparent .7px)}
+.light-theme .brand,.light-theme .tag,.light-theme .sound-toggle{color:#315267;background:#fff;border-color:#d8e5ed}
+.light-theme .hero h1{color:#19354a;text-shadow:0 3px 0 #dceaf3,0 7px 16px #42647b22}
+.light-theme .hero p{color:#526a7b}
+.light-theme .card{color:#20394b;background:linear-gradient(145deg,#fff,#f6fbff);border-color:#dbe8ef;box-shadow:0 22px 65px #42647b18}
+.light-theme .card h2{color:#19364a}.light-theme .sub,.light-theme .tiny{color:#5b7182}.light-theme .note{color:#708292}
+.light-theme .field{color:#20394b;background:#fff;border-color:#d5e3eb}
+.light-theme .td-social-panel{background:linear-gradient(145deg,#f9fcfe,#f0f8f5);border-color:#dce8ef;color:#29495a}
+.light-theme .td-chat-messages{background:#fff;border-color:#dfe9ee}.light-theme .td-chat-line{color:#294a5b}
+.light-theme .td-seat,.light-theme .td-hand,.light-theme .td-stat,.light-theme .td-event,.light-theme .td-turn-panel{background:#f8fbfd;border-color:#dce8ef;color:#315267}
+.light-theme .td-seat strong,.light-theme .td-social-head h3{color:#1d4559}
+.light-theme .td-lobby-code{color:#20394b;background:linear-gradient(120deg,#fff0f0,#effaf4,#eef8ff);border-color:#d6e7ef}
+.light-theme .td-audio-settings{background:#f8fbfd;border-color:#dce8ef}
+.light-theme .td-audio-settings label{color:#476579}
+.light-theme .td-reaction-bar button{background:#fff;border-color:#dce8ef}
+@media(max-width:620px){.top>div:last-child{flex-wrap:wrap;justify-content:flex-end}.tag{display:none}}
 </style></head>
 <body><div class="wrap">
-<header class="top"><div class="brand">TWO <span>PEAS</span> ✦</div><div style="display:flex;align-items:center;gap:8px"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 SOUND ON</button><button class="lobby-music-toggle" id="lobbyMusicToggle" type="button" aria-pressed="true" title="Original soothing music plays in the Truth or Dare lobby">♫ LOBBY MUSIC ON</button><div class="tag">ONE BRAINCELL CLUB 🧠</div></div></header><div class="floaties" aria-hidden="true"><i>💗</i><i>🫛</i><i>✨</i><i>💌</i></div>
+<header class="top"><div class="brand">TWO <span>PEAS</span> ✦</div><div style="display:flex;align-items:center;gap:8px"><button class="sound-toggle" id="themeToggle" type="button" aria-pressed="false">☀️ LIGHT MODE</button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 SOUND ON</button><button class="lobby-music-toggle" id="lobbyMusicToggle" type="button" aria-pressed="true" title="Original soothing music plays in the Truth or Dare lobby">♫ LOBBY MUSIC ON</button><div class="tag">ONE BRAINCELL CLUB 🧠</div></div></header><div class="floaties" aria-hidden="true"><i>💗</i><i>🫛</i><i>✨</i><i>💌</i></div>
 <section class="hero"><span class="eyebrow">💘 The unofficial couple science lab</span><h1>Are you two actually<br><span class="gradient">clicking?</span></h1><p>Two players. Twelve questions. One extremely unserious experiment. Find out whether your brains are in sync… or just sharing one confused Wi-Fi signal.</p><div class="hero-fun"><span>🎮 2 PLAYER MODE</span><span>💌 PRIVATE ANSWERS</span><span>🧠 CHAOS GUARANTEED</span></div></section>
 <main>
 <div class="mascot"><span class="mascot-face" id="mascotFace">🫛</span><span id="mascotLine">Welcome back, tiny chaos agents. Be nice to each other. Or at least funny.</span></div><section class="card" id="home"><h2>Welcome to the chaos club 🫛</h2><p class="sub">Your little two-player universe starts here. Make a room, invite your person, then see if your braincells are connected by Bluetooth.</p>
@@ -425,7 +447,7 @@ a{color:#9bdcc2}
 </main><div class="td-social-panel hidden" id="tdSocialDock">
   <div class="td-social-head"><div><h3>🎙️ ROOM VOICE + CHAT</h3><p>Talk live with players in this room. Text chat is here as a backup.</p></div><span class="td-social-chip">2–4 PLAYERS</span></div>
   <div class="td-voice-actions"><span class="td-connection-status" id="tdConnectionStatus">◌ CONNECTING TO ROOM…</span><button class="btn" id="tdVoiceToggle">🎙️ ENABLE VOICE</button><button class="btn secondary" id="tdVoiceLeave" disabled>LEAVE VOICE</button><span class="td-voice-status" id="tdVoiceStatus">Voice is off. Tap Enable Voice to join.</span></div>
-  <div class="td-chat-messages" id="tdChatMessages" aria-live="polite"><div class="td-chat-empty">The chat is quiet… suspiciously quiet 👀</div></div>
+  <div class="td-reaction-bar" id="tdReactionBar" aria-label="Quick room reactions"><button type="button" data-td-reaction="😂">😂</button><button type="button" data-td-reaction="😭">😭</button><button type="button" data-td-reaction="🔥">🔥</button><button type="button" data-td-reaction="👀">👀</button><button type="button" data-td-reaction="🫶">🫶</button><button type="button" data-td-reaction="🫛">🫛</button></div><div class="td-chat-messages" id="tdChatMessages" aria-live="polite"><div class="td-chat-empty">The chat is quiet… suspiciously quiet 👀</div></div>
   <div class="td-chat-compose" id="tdChatCompose"><input class="field" id="tdChatInput" maxlength="180" placeholder="Send a message to the table…"><button class="btn" id="tdChatSend">SEND</button></div>
   <div id="tdVoiceAudios" class="td-voice-audios" aria-hidden="true"></div>
   <div class="td-audio-settings"><label for="tdMusicVolume">♫ LOBBY MUSIC VOLUME <strong id="tdMusicVolumeValue">48%</strong></label><input id="tdMusicVolume" type="range" min="0" max="100" value="48"></div><div class="td-chat-tools"><button class="btn secondary" id="tdChatVisibility" type="button">HIDE CHAT</button></div><p class="note">Voice needs microphone permission and connects peer-to-peer, so your network IP may be visible to other players in the room. Some mobile networks block direct voice; text chat still works. Messages are live-only and are not saved.</p>
@@ -615,6 +637,7 @@ async function connectTdChannel(){
  tdRoomChannel.on('presence',{event:'sync'},()=>{tdPresence=Object.values(tdRoomChannel.presenceState()).flat();if(tdState?.status==='playing')renderTdGame();else renderTdLobby();syncTdVoicePeers()});
  tdRoomChannel.on('broadcast',{event:'refresh'},()=>loadTdState());
  tdRoomChannel.on('broadcast',{event:'td-chat'},message=>appendTdChat(message?.payload||{},false));
+ tdRoomChannel.on('broadcast',{event:'td-reaction'},message=>{const p=message?.payload||{};appendTdChat({name:p.name,avatar:p.avatar,text:'reacted '+String(p.emoji||'🫛'),time:p.time},false)});
  tdRoomChannel.on('broadcast',{event:'td-voice-signal'},message=>handleTdVoiceSignal(message?.payload||{}));
  tdRoomChannel.subscribe(async status=>{
   const connection=$('tdConnectionStatus');
@@ -905,6 +928,9 @@ $('tdLobbyLeave').onclick=leaveTdTable;$('tdLeave').onclick=leaveTdTable;
 $('tdReadyToggle').onclick=async()=>{tdLobbyReady=!tdLobbyReady;const me=tdGetPlayer(tdState?.yourSlot);if(tdRoomChannel&&me)try{await tdRoomChannel.track({slot:tdState.yourSlot,name:me.name,voiceEnabled:tdVoiceEnabled,ready:tdLobbyReady})}catch(e){}renderTdLobby();sfx('select')};
 $('tdMusicVolume').value=String(Math.round(lobbyMusicVolume*100));$('tdMusicVolume').addEventListener('input',()=>{lobbyMusicVolume=Number($('tdMusicVolume').value)/100;if(lobbyMusicMaster&&audioCtx)lobbyMusicMaster.gain.setTargetAtTime(.09*lobbyMusicVolume,audioCtx.currentTime,.08);$('tdMusicVolumeValue').textContent=$('tdMusicVolume').value+'%'});
 $('tdChatVisibility').onclick=()=>{const hidden=$('tdChatMessages').classList.toggle('hidden');$('tdChatCompose').classList.toggle('hidden',hidden);$('tdChatVisibility').textContent=hidden?'SHOW CHAT':'HIDE CHAT'};
+$('tdReactionBar').addEventListener('click',async event=>{const button=event.target.closest('[data-td-reaction]');if(!button||!tdRoomChannel||!tdState)return;const me=tdGetPlayer(tdState.yourSlot),payload={slot:tdState.yourSlot,name:me?.name||playerName,avatar:me?.avatar||'🫛',emoji:button.dataset.tdReaction,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};appendTdChat({name:payload.name,avatar:payload.avatar,text:'reacted '+payload.emoji,time:payload.time},true);try{await tdRoomChannel.send({type:'broadcast',event:'td-reaction',payload})}catch(e){$('tdConnectionStatus').textContent='Reaction not sent · reconnecting'}sfx('tap')});
+$('themeToggle').onclick=()=>{const light=document.body.classList.toggle('light-theme');try{localStorage.setItem('twopeas_theme',light?'light':'dark')}catch(e){}$('themeToggle').textContent=light?'🌙 DARK MODE':'☀️ LIGHT MODE';$('themeToggle').setAttribute('aria-pressed',String(light))};
+try{const light=localStorage.getItem('twopeas_theme')==='light';document.body.classList.toggle('light-theme',light);$('themeToggle').textContent=light?'🌙 DARK MODE':'☀️ LIGHT MODE';$('themeToggle').setAttribute('aria-pressed',String(light))}catch(e){}
 updateLobbyMusicButton();
 window.addEventListener('beforeunload',()=>{if(tdVoiceStream)tdVoiceStream.getTracks().forEach(track=>track.stop());for(const pc of tdVoicePeers.values())pc.close()});
 updateTdVoiceUI();
