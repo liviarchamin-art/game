@@ -360,6 +360,19 @@ a{color:#9bdcc2}
 .td-voice-audios{height:0;overflow:hidden}
 @media(max-width:600px){.td-question-rack{grid-template-columns:repeat(2,minmax(0,1fr))}.td-question-slot{min-height:115px}.td-rack-heading{align-items:flex-start;flex-direction:column}.td-rack-heading span{text-align:left}.td-social-head{flex-direction:column}.td-voice-actions{align-items:flex-start}.td-voice-status{width:100%}}
 .td-draw-question{width:100%;margin:0 0 13px;font-size:.76rem!important;padding:11px!important}
+/* Final product polish */
+.td-social-panel{max-width:710px;margin:18px auto 0;padding:clamp(15px,3vw,22px);box-shadow:0 16px 40px #07111618}
+.td-connection-status{display:inline-flex;align-items:center;padding:8px 10px;border:1px solid #c9e7d8;border-radius:99px;background:#effaf4;color:#21875e;font-size:.66rem;font-weight:900;letter-spacing:.04em}
+.td-audio-settings{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 13px;margin-top:10px;border:1px solid #dce8ef;border-radius:13px;background:#f8fbfd}
+.td-audio-settings label{font-size:.7rem;font-weight:900;letter-spacing:.04em;color:#476579;display:flex;gap:8px;align-items:center}
+.td-audio-settings input{flex:1;min-width:110px;accent-color:#27966b}
+.td-chat-tools{display:flex;justify-content:flex-end;margin-top:8px}.td-chat-tools .btn{font-size:.68rem;padding:8px 11px}
+#tdReadyToggle[aria-pressed="true"]{background:linear-gradient(110deg,#21875e,#69b99a);color:white;border-color:#21875e}
+#tdLobbyStatus{margin-top:12px}#tdStartGame{margin-top:10px}
+.td-question-slot:focus-visible,.td-hand-toggle:focus-visible,.btn:focus-visible,.sound-toggle:focus-visible{outline:3px solid #66bfe9;outline-offset:3px}
+.td-chat-line{animation:chatPop .2s ease both}@keyframes chatPop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.td-social-panel{border-radius:16px}.td-audio-settings{align-items:stretch}.td-audio-settings label{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.td-chat-line{animation:none}}
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand">TWO <span>PEAS</span> ✦</div><div style="display:flex;align-items:center;gap:8px"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 SOUND ON</button><button class="lobby-music-toggle" id="lobbyMusicToggle" type="button" aria-pressed="true" title="Original soothing music plays in the Truth or Dare lobby">♫ LOBBY MUSIC ON</button><div class="tag">ONE BRAINCELL CLUB 🧠</div></div></header><div class="floaties" aria-hidden="true"><i>💗</i><i>🫛</i><i>✨</i><i>💌</i></div>
@@ -380,6 +393,7 @@ a{color:#9bdcc2}
 <div class="td-lobby-code" id="tdLobbyCode">------</div>
 <div class="actions"><button class="btn" id="tdCopyCode">📋 COPY ROOM CODE</button><button class="btn secondary" id="tdShareCode">💌 SHARE INVITE</button></div>
 <div class="td-state-message" id="tdLobbyStatus">Waiting for players to join…</div><div class="td-seat-grid" id="tdLobbySeats"></div>
+<button class="btn secondary" id="tdReadyToggle" type="button" aria-pressed="false" style="width:100%;margin:5px 0 10px">🙋 I’M READY</button>
 <button class="btn" id="tdStartGame" style="width:100%" disabled>WAITING FOR PLAYERS…</button>
 <button class="btn secondary" id="tdLobbyLeave" style="width:100%;margin-top:9px">← BACK TO HOME</button>
 </section>
@@ -403,24 +417,24 @@ a{color:#9bdcc2}
 <div class="td-answer-wrap hidden" id="tdTruthAnswerWrap"><label for="tdTruthAnswer">YOUR ANSWER · THE WHOLE TABLE CAN SEE THIS</label><textarea class="field" id="tdTruthAnswer" maxlength="400" placeholder="Type your answer here…"></textarea></div><div class="td-play-actions hidden" id="tdResponseActions"><button class="btn" id="tdAccept">✅ ACCEPT & COMPLETE</button><button class="btn rebound" id="tdRebound">↩️ REBOUND</button><button class="btn deny" id="tdDeny">🚫 DENY</button></div>
 <div class="td-hand"><div class="td-hand-title"><strong>🔐 YOUR PRIVATE POWER CARDS · 2 SLOTS</strong><div class="td-hand-tools"><span class="tiny" id="tdHandCount">2 power cards hidden</span><button type="button" class="td-hand-toggle" id="tdToggleHand" aria-pressed="false">👁 REVEAL POWER CARDS</button></div></div><div class="td-hand-cards td-power-rack" id="tdHandCards" aria-label="Your two private power cards"></div><p class="note">You start with two Power cards: one Rebound and one Deny. They stay private to your player session. Used cards leave their slots.</p></div>
 <div class="memory-shelf"><h3>📜 Table activity</h3><div class="td-event-feed" id="tdEvents"></div></div>
-<div class="td-social-panel">
-  <div class="td-social-head"><div><h3>🎙️ ROOM VOICE + CHAT</h3><p>Talk live with players in this room. Text chat is here as a backup.</p></div><span class="td-social-chip">2–4 PLAYERS</span></div>
-  <div class="td-voice-actions"><button class="btn" id="tdVoiceToggle">🎙️ ENABLE VOICE</button><button class="btn secondary" id="tdVoiceLeave" disabled>LEAVE VOICE</button><span class="td-voice-status" id="tdVoiceStatus">Voice is off. Tap Enable Voice to join.</span></div>
-  <div class="td-chat-messages" id="tdChatMessages" aria-live="polite"><div class="td-chat-empty">The chat is quiet… suspiciously quiet 👀</div></div>
-  <div class="td-chat-compose"><input class="field" id="tdChatInput" maxlength="180" placeholder="Send a message to the table…"><button class="btn" id="tdChatSend">SEND</button></div>
-  <div id="tdVoiceAudios" class="td-voice-audios" aria-hidden="true"></div>
-  <p class="note">Voice needs microphone permission and connects peer-to-peer, so your network IP may be visible to other players in the room. Some mobile networks block direct voice; text chat still works. Messages are live-only and are not saved.</p>
-</div>
+>
 <button class="btn secondary" id="tdLeave" style="width:100%;margin-top:14px">← LEAVE TABLE</button>
 </section><section class="card hidden" id="waiting"><h2>Answers locked in 🔒</h2><p class="sub">Your answers are submitted. Now we wait for your favourite human to finish their mission.</p><div class="status" id="waitStatus">Checking for your partner…</div><p class="note">This page checks for the other submission automatically. You can leave it open.</p></section>
 <section class="card hidden" id="results"><h2>The results are in 👀</h2><p class="sub">A completely unofficial measurement of how similarly your two braincells operate.</p><div class="score" id="score">—</div><div class="tiny">compatibility vibes</div><div id="achievementList"></div><div class="result-list" id="resultList"></div><div class="actions"><button class="btn" id="copy">Copy results 📋</button><button class="btn secondary" id="restart">Back home</button></div></section>
 <section class="card hidden" id="admin"><h2>Admin corner 🛠️</h2><p class="sub">Sign in with the admin account to view submissions.</p><input class="field" id="email" type="email" placeholder="Admin email"><input class="field" id="password" type="password" placeholder="Password"><div class="actions"><button class="btn" id="signIn">Sign in</button><button class="btn secondary" id="signUp">Create account</button><button class="btn secondary" id="loadAdmin">Load submissions</button></div><div class="status" id="adminStatus" style="margin-top:15px">Admin access is restricted to accounts granted the admin role.</div><div id="adminData"></div><p class="note">Admin account must be approved in the Supabase database before it can view submissions. Never share your password.</p></section>
-</main><footer class="footer">Made for two people and at least half a braincell each. ✦</footer></div>
+</main><div class="td-social-panel hidden" id="tdSocialDock">
+  <div class="td-social-head"><div><h3>🎙️ ROOM VOICE + CHAT</h3><p>Talk live with players in this room. Text chat is here as a backup.</p></div><span class="td-social-chip">2–4 PLAYERS</span></div>
+  <div class="td-voice-actions"><span class="td-connection-status" id="tdConnectionStatus">◌ CONNECTING TO ROOM…</span><button class="btn" id="tdVoiceToggle">🎙️ ENABLE VOICE</button><button class="btn secondary" id="tdVoiceLeave" disabled>LEAVE VOICE</button><span class="td-voice-status" id="tdVoiceStatus">Voice is off. Tap Enable Voice to join.</span></div>
+  <div class="td-chat-messages" id="tdChatMessages" aria-live="polite"><div class="td-chat-empty">The chat is quiet… suspiciously quiet 👀</div></div>
+  <div class="td-chat-compose" id="tdChatCompose"><input class="field" id="tdChatInput" maxlength="180" placeholder="Send a message to the table…"><button class="btn" id="tdChatSend">SEND</button></div>
+  <div id="tdVoiceAudios" class="td-voice-audios" aria-hidden="true"></div>
+  <div class="td-audio-settings"><label for="tdMusicVolume">♫ LOBBY MUSIC VOLUME <strong id="tdMusicVolumeValue">48%</strong></label><input id="tdMusicVolume" type="range" min="0" max="100" value="48"></div><div class="td-chat-tools"><button class="btn secondary" id="tdChatVisibility" type="button">HIDE CHAT</button></div><p class="note">Voice needs microphone permission and connects peer-to-peer, so your network IP may be visible to other players in the room. Some mobile networks block direct voice; text chat still works. Messages are live-only and are not saved.</p>
+</div<footer class="footer">Made for two people and at least half a braincell each. ✦</footer></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (()=>{const SUPABASE_URL='https://iyrgaowgxvysnvfamnsi.supabase.co',ANON_KEY='sb_publishable_09clOwlhlf04xthO1paH_Q_mhE0OnPZ',FUNCTION_URL=SUPABASE_URL+'/functions/v1/couple-game';
 const questions=[['What is the ideal lazy day?',['Stay in, snacks and movies','Go on a spontaneous adventure','Sleep until further notice','A little bit of everything']],['Who is more likely to start laughing at the wrong time?',['Me, obviously','My partner','Both of us','Neither — we are serious adults']],['Pick a perfect date:',['Food and a long conversation','Games and friendly competition','A walk somewhere pretty','Surprise me']],['When plans go wrong, you usually…',['Make a new plan','Laugh and improvise','Get mildly dramatic','Ask for food first']],['Which gift hits hardest?',['Something thoughtful','Something useful','An experience together','A handwritten note']],['Your communication style is…',['Talk it out immediately','Need a little time first','Send memes until words return','Depends on the day']],['Choose your shared superpower:',['Read each other’s minds','Always find good food','Make boring days fun','Never run out of jokes']],['What matters most in a relationship?',['Trust and honesty','Quality time','Affection and appreciation','All of the above']],['If you had a free weekend, you would…',['Travel somewhere','Stay home together','Explore your town','Decide at the last minute']],['Who is more stubborn?',['Me','My partner','We are equally impossible','We prefer the term determined']],['Pick a couple nickname vibe:',['Cute and wholesome','Absolutely ridiculous','Cool and mysterious','We do not need one']],['What should happen after this quiz?',['Compare every answer','Tease each other kindly','Plan a date','All three, obviously']] ,['What is your ideal way to spend a rainy afternoon?',['Blanket, snacks and a movie','Go out anyway','Cook something together','Nap and ignore the weather']],['Which tiny thing makes you feel most loved?',['A thoughtful message','A warm hug','Someone remembering details','Quality time without distractions']],['You both get lost in a new city. What happens?',['Turn it into an adventure','One navigates, one panics','Ask someone for directions','Find food first']],['Choose a dream holiday together.',['Beach and sunshine','Mountains and nature','Busy city exploration','Cosy cabin getaway']],['Who is most likely to steal the blanket?',['Me','My partner','Both of us','We negotiate like diplomats']],['What would your couple theme song sound like?',['Soft and romantic','Loud and chaotic','A nostalgic classic','A song nobody understands']],['How should a disagreement end?',['Talk it through calmly','Take a breather then reconnect','A hug and honest words','A silly joke after the serious bit']],['Pick a midnight snack.',['Chips and something crunchy','Something sweet','Leftovers, obviously','Whatever is available']],['What would you build together if you had a free weekend?',['A blanket fort','A gaming setup','A garden or little project','A very ambitious meal']],['Which game-show team role fits you?',['The strategist','The chaotic wildcard','The encourager','The one pressing random buttons']],['What is the best kind of surprise?',['A planned date','A small thoughtful gift','An unexpected visit','A funny message at the right time']],['Your partner has had a rough day. Your move?',['Listen and let them vent','Bring food or a treat','Give them space but check in','Make them laugh']],['Pick a pet you would adopt together.',['A goofy dog','A sleepy cat','A tiny rabbit','A whole zoo, apparently']],['Which home vibe would you choose?',['Cosy and warm','Bright and minimal','Colourful and playful','A little bit of everything']],['You have one hour together and no plans.',['Go for a walk','Make something tasty','Play a game','Talk about absolutely everything']],['What would you do with an unexpected cash prize?',['Save it for the future','Plan a trip','Treat ourselves','Split it between sensible and silly']],['Who would be better at planning a surprise party?',['Me','My partner','A joint operation','Neither, we would reveal it accidentally']],['Choose a superpower for date night.',['Teleport anywhere','Pause time','Understand every language','Summon the perfect meal']],['What is your favourite kind of conversation?',['Deep talks about life','Random silly theories','Sharing the day','Dreaming up future plans']],['How competitive are you when playing games together?',['Friendly, no pressure','I must win 😤','I pretend not to care','We both get ridiculously invested']],['Pick a spontaneous mini-adventure.',['Watch the sunset somewhere new','Try a random café','Take a scenic route','Explore a place neither knows']],['Which message would make you smile most?',['Thinking of you ❤️','Look what reminded me of you','When can I see you?','I saved you the last bite']],['What is your ideal morning together?',['Slow breakfast','A walk and fresh air','Coffee and conversation','Sleep in, no alarms']],['You are cooking together. What is the dynamic?',['Perfect teamwork','One cooks, one taste-tests','A little mess, lots of laughs','Ordering food halfway through']],['What should always be part of a good date?',['Genuine conversation','Lots of laughter','Feeling present together','A little surprise']],['Which challenge would you win as a duo?',['Trivia and memory','Cooking under pressure','Puzzle solving','Making each other laugh']],['What is one thing you would love to learn together?',['A new language','Dancing','A creative skill','A sport or outdoor activity']],['Choose a silly couple tradition.',['Matching socks on Fridays','Rating snacks dramatically','A weekly photo together','Inventing ridiculous awards']]];
-let playerName='',roomCode='',slot='',roomMode='quiz',index=0,chosen=Array(questions.length).fill(null),poller=null,accessToken=null,soundOn=true,audioCtx=null,roomChannel=null,roomPresence=[],isReady=false,roomStarted=false,localStart=false,questionReady=false,partnerQuestionReady=false,advancingQuestion=false,continueReady=false,partnerContinueReady=false,atBreak=false,tdTurnSlot='partner_a',tdRound=1,tdCard=null,tdUsedCards=[],tdPlayerKey='',tdState=null,tdRoomChannel=null,tdSyncTimer=null,tdBusy=false,tdPresence=[],tdLastChallengeKey='',tdHandRevealed=false,tdVoiceEnabled=false,tdVoiceMuted=false,tdVoiceStream=null,tdVoicePeers=new Map(),tdVoiceIceQueues=new Map(),tdVoiceOffersPending=new Set(),tdLastChatAt=0,lobbyMusicOn=true,lobbyMusicMaster=null,lobbyMusicTimer=null,lobbyMusicStep=0;const challenges=['Give your partner a ridiculous compliment.','Who would survive longer in a zombie movie? Defend your answer.','Invent a dramatic nickname for each other.','Send a voice note saying something in your best villain voice.','Guess your partner’s current snack craving.','Describe your relationship using only three emojis.','Who is more likely to laugh during a serious moment?','Plan a dream date with a tiny budget.'];const $=id=>document.getElementById(id);const show=id=>['home','lobby','quiz','truthDareLobby','truthDare','waiting','results','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==id));const randomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[v%32]).join('');
+let playerName='',roomCode='',slot='',roomMode='quiz',index=0,chosen=Array(questions.length).fill(null),poller=null,accessToken=null,soundOn=true,audioCtx=null,roomChannel=null,roomPresence=[],isReady=false,roomStarted=false,localStart=false,questionReady=false,partnerQuestionReady=false,advancingQuestion=false,continueReady=false,partnerContinueReady=false,atBreak=false,tdTurnSlot='partner_a',tdRound=1,tdCard=null,tdUsedCards=[],tdPlayerKey='',tdState=null,tdRoomChannel=null,tdSyncTimer=null,tdBusy=false,tdPresence=[],tdLastChallengeKey='',tdHandRevealed=false,tdVoiceEnabled=false,tdVoiceMuted=false,tdVoiceStream=null,tdVoicePeers=new Map(),tdVoiceIceQueues=new Map(),tdVoiceOffersPending=new Set(),tdLastChatAt=0,tdLobbyReady=false,tdReconnectTimer=null,tdReconnectAttempts=0,lobbyMusicOn=true,lobbyMusicVolume=.48,lobbyMusicMaster=null,lobbyMusicTimer=null,lobbyMusicStep=0;const challenges=['Give your partner a ridiculous compliment.','Who would survive longer in a zombie movie? Defend your answer.','Invent a dramatic nickname for each other.','Send a voice note saying something in your best villain voice.','Guess your partner’s current snack craving.','Describe your relationship using only three emojis.','Who is more likely to laugh during a serious moment?','Plan a dream date with a tiny budget.'];const $=id=>document.getElementById(id);const show=id=>{['home','lobby','quiz','truthDareLobby','truthDare','waiting','results','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('tdSocialDock')?.classList.toggle('hidden',!['truthDareLobby','truthDare'].includes(id));};const randomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[v%32]).join('');
 
 function ambientLobbyNote(midi,when,duration,volume,wave='sine'){
  if(!audioCtx||!lobbyMusicMaster)return;
@@ -444,7 +458,7 @@ function updateLobbyMusicButton(){const b=$('lobbyMusicToggle');if(!b)return;b.t
 function startLobbyMusic(){
  if(!lobbyMusicOn||lobbyMusicTimer)return;
  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=audioCtx||new C();if(audioCtx.state==='suspended')audioCtx.resume();
-  lobbyMusicMaster=audioCtx.createGain();lobbyMusicMaster.gain.setValueAtTime(.0001,audioCtx.currentTime);lobbyMusicMaster.gain.exponentialRampToValueAtTime(.075,audioCtx.currentTime+1.3);lobbyMusicMaster.connect(audioCtx.destination);lobbyMusicStep=0;playLobbyMusicPhrase();lobbyMusicTimer=setInterval(playLobbyMusicPhrase,3900);
+  lobbyMusicMaster=audioCtx.createGain();lobbyMusicMaster.gain.setValueAtTime(.0001,audioCtx.currentTime);lobbyMusicMaster.gain.exponentialRampToValueAtTime(.09*lobbyMusicVolume,audioCtx.currentTime+1.3);lobbyMusicMaster.connect(audioCtx.destination);lobbyMusicStep=0;playLobbyMusicPhrase();lobbyMusicTimer=setInterval(playLobbyMusicPhrase,3900);
  }catch(e){lobbyMusicTimer=null}
 }
 function stopLobbyMusic(){
@@ -471,7 +485,7 @@ $('join').onclick=async()=>{
  try{
   const key=tdPlayerKeyFor(c);tdHandRevealed=false;
   const result=await tdCall('td_join',{roomCode:c,playerKey:key,playerName:n,avatar:$('avatar').value});
-  if(!result.notFound){tdPlayerKey=key;tdState=result.game;history.replaceState({},'',location.pathname+'?room='+c);await connectTdChannel();show('truthDareLobby');renderTdLobby();await tdRefreshOthers();sfx('join');return}
+  if(!result.notFound){tdPlayerKey=key;tdState=result.game;tdLobbyReady=false;history.replaceState({},'',location.pathname+'?room='+c);await connectTdChannel();show('truthDareLobby');renderTdLobby();await tdRefreshOthers();sfx('join');return}
   stopLobbyMusic();
  }catch(e){stopLobbyMusic();alert(e.message);return}
  roomMode='quiz';slot='partner_b';isReady=false;roomStarted=false;localStart=false;
@@ -589,7 +603,7 @@ async function createTruthDareTable(){
  playerName=n;saveProfile();roomCode=randomCode();tdHandRevealed=false;tdPlayerKey=tdPlayerKeyFor(roomCode);startLobbyMusic();
  try{
   const result=await tdCall('td_create',{roomCode,playerKey:tdPlayerKey,playerName:n,avatar:$('avatar').value,maxPlayers:Number($('tdCapacity').value)});
-  tdState=result.game;history.replaceState({},'',location.pathname+'?room='+roomCode);
+  tdState=result.game;tdLobbyReady=true;history.replaceState({},'',location.pathname+'?room='+roomCode);
   await connectTdChannel();show('truthDareLobby');renderTdLobby();sfx('create');
  }catch(e){alert('Could not create the table: '+e.message)}
 }
@@ -603,7 +617,16 @@ async function connectTdChannel(){
  tdRoomChannel.on('broadcast',{event:'td-chat'},message=>appendTdChat(message?.payload||{},false));
  tdRoomChannel.on('broadcast',{event:'td-voice-signal'},message=>handleTdVoiceSignal(message?.payload||{}));
  tdRoomChannel.subscribe(async status=>{
-  if(status==='SUBSCRIBED'){await tdRoomChannel.track({slot:tdState.yourSlot,name:tdState.players.find(p=>p.slot===tdState.yourSlot)?.name,voiceEnabled:false});loadTdState();if(tdSyncTimer)clearInterval(tdSyncTimer);tdSyncTimer=setInterval(()=>loadTdState(),4500)}
+  const connection=$('tdConnectionStatus');
+  if(status==='SUBSCRIBED'){
+   tdReconnectAttempts=0;if(connection)connection.textContent='● LIVE ROOM CONNECTION';
+   const me=tdState.players.find(p=>p.slot===tdState.yourSlot);
+   await tdRoomChannel.track({slot:tdState.yourSlot,name:me?.name||playerName,voiceEnabled:tdVoiceEnabled,ready:tdLobbyReady});
+   loadTdState();if(tdSyncTimer)clearInterval(tdSyncTimer);tdSyncTimer=setInterval(()=>loadTdState(),4500);
+  }else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(status)){
+   if(connection)connection.textContent='◌ RECONNECTING…';
+   if(!tdReconnectTimer&&tdState){const delay=Math.min(16000,1000*Math.pow(2,Math.min(tdReconnectAttempts++,4)));tdReconnectTimer=setTimeout(()=>{tdReconnectTimer=null;if(tdState)connectTdChannel()},delay)}
+  }
  });
 }
 async function loadTdState(){
@@ -642,19 +665,22 @@ function renderTdSeats(containerId){
  for(let seat=1;seat<=tdState.maxPlayers;seat++){
   const p=tdGetPlayer(seat),node=document.createElement('div');node.className='td-seat';
   if(tdState.activeChallenge?.targetSlot===seat)node.classList.add('is-target');else if(!tdState.activeChallenge&&tdState.currentTurn===seat)node.classList.add('is-turn');
-  const online=tdPresence.some(x=>x.slot===seat);node.innerHTML='<span class="tiny">SEAT '+seat+'</span><strong>'+escapeText(p?tdPlayerLabel(p):'🪑 Open seat')+'</strong><small>'+(p?(p.slot===tdState.yourSlot?'YOU · ':'')+p.score+' completed · '+(online?'ONLINE':'OFFLINE'):'Waiting for a player')+'</small>';
+  const presence=tdPresence.find(x=>x.slot===seat),online=!!presence;node.innerHTML='<span class="tiny">SEAT '+seat+'</span><strong>'+escapeText(p?tdPlayerLabel(p):'🪑 Open seat')+'</strong><small>'+(p?(p.slot===tdState.yourSlot?'YOU · ':'')+p.score+' completed · '+(online?'ONLINE':'OFFLINE')+(presence?.ready?' · READY':''):'Waiting for a player')+'</small>';
   container.appendChild(node);
  }
 }
 function renderTdLobby(){
  if(!tdState)return;
  $('tdLobbyCode').textContent=tdState.roomCode;
- $('tdLobbyStatus').textContent=tdState.players.length+' of '+tdState.maxPlayers+' players joined. '+(tdState.players.length>=2?'At least two players are in. The host can start the table now.':'Share the invite and wait for at least one more player.');
+ const readyCount=tdPresence.filter(p=>p.ready).length;
+ const allReady=tdState.players.length>=2&&tdState.players.every(p=>tdPresence.some(x=>x.slot===p.slot&&x.ready));
+ $('tdLobbyStatus').textContent=tdState.players.length+' of '+tdState.maxPlayers+' players joined · '+readyCount+'/'+tdState.players.length+' ready. '+(tdState.players.length>=2?(allReady?'Everyone is ready. Host can start!':'Everyone tap READY when you are set.'):'Share the invite and wait for at least one more player.');
+ $('tdReadyToggle').textContent=tdLobbyReady?'✓ YOU ARE READY · TAP TO UNREADY':'🙋 I’M READY';$('tdReadyToggle').setAttribute('aria-pressed',String(tdLobbyReady));
  renderTdSeats('tdLobbySeats');
- const host=tdState.yourSlot===1,canStart=host&&tdState.players.length>=2;
+ const host=tdState.yourSlot===1,canStart=host&&allReady;
  $('tdStartGame').classList.toggle('hidden',!host);
  $('tdStartGame').disabled=!canStart||tdBusy;
- $('tdStartGame').textContent=tdBusy?'STARTING…':canStart?'START GAME WITH '+tdState.players.length+' PLAYERS 🚀':'WAITING FOR AT LEAST 2 PLAYERS…';
+ $('tdStartGame').textContent=tdBusy?'STARTING…':canStart?'START GAME · '+tdState.players.length+' PLAYERS 🚀':host?'WAITING FOR EVERYONE TO BE READY…':'WAITING FOR HOST…';
 }
 function renderTdGame(){
  if(!tdState)return;
@@ -849,7 +875,7 @@ async function toggleTdVoice(){
    tdVoiceEnabled=true;tdVoiceMuted=false;
    tdVoiceStream.getAudioTracks().forEach(track=>track.enabled=true);
    const me=tdGetPlayer(tdState.yourSlot);
-   await tdRoomChannel.track({slot:tdState.yourSlot,name:me?.name||playerName,voiceEnabled:true});
+   await tdRoomChannel.track({slot:tdState.yourSlot,name:me?.name||playerName,voiceEnabled:true,ready:tdLobbyReady});
    updateTdVoiceUI();await syncTdVoicePeers();
   }catch(e){tdVoiceEnabled=false;const status=$('tdVoiceStatus');if(status)status.textContent=e.message||'Microphone permission was denied.'}
  }else{
@@ -858,7 +884,7 @@ async function toggleTdVoice(){
 }
 async function leaveTdVoice(){
  if(tdVoiceEnabled&&tdRoomChannel&&tdState){
-  try{const me=tdGetPlayer(tdState.yourSlot);await tdRoomChannel.track({slot:tdState.yourSlot,name:me?.name||playerName,voiceEnabled:false})}catch(e){}
+  try{const me=tdGetPlayer(tdState.yourSlot);await tdRoomChannel.track({slot:tdState.yourSlot,name:me?.name||playerName,voiceEnabled:false,ready:tdLobbyReady})}catch(e){}
  }
  tdVoiceEnabled=false;tdVoiceMuted=false;
  if(tdVoiceStream){tdVoiceStream.getTracks().forEach(track=>track.stop());tdVoiceStream=null}
@@ -876,6 +902,9 @@ async function leaveTdTable(){
  tdState=null;tdPlayerKey='';tdPresence=[];history.replaceState({},'',location.pathname);show('home');
 }
 $('tdLobbyLeave').onclick=leaveTdTable;$('tdLeave').onclick=leaveTdTable;
+$('tdReadyToggle').onclick=async()=>{tdLobbyReady=!tdLobbyReady;const me=tdGetPlayer(tdState?.yourSlot);if(tdRoomChannel&&me)try{await tdRoomChannel.track({slot:tdState.yourSlot,name:me.name,voiceEnabled:tdVoiceEnabled,ready:tdLobbyReady})}catch(e){}renderTdLobby();sfx('select')};
+$('tdMusicVolume').value=String(Math.round(lobbyMusicVolume*100));$('tdMusicVolume').addEventListener('input',()=>{lobbyMusicVolume=Number($('tdMusicVolume').value)/100;if(lobbyMusicMaster&&audioCtx)lobbyMusicMaster.gain.setTargetAtTime(.09*lobbyMusicVolume,audioCtx.currentTime,.08);$('tdMusicVolumeValue').textContent=$('tdMusicVolume').value+'%'});
+$('tdChatVisibility').onclick=()=>{const hidden=$('tdChatMessages').classList.toggle('hidden');$('tdChatCompose').classList.toggle('hidden',hidden);$('tdChatVisibility').textContent=hidden?'SHOW CHAT':'HIDE CHAT'};
 updateLobbyMusicButton();
 window.addEventListener('beforeunload',()=>{if(tdVoiceStream)tdVoiceStream.getTracks().forEach(track=>track.stop());for(const pc of tdVoicePeers.values())pc.close()});
 updateTdVoiceUI();
