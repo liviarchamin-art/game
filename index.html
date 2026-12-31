@@ -706,7 +706,7 @@ function renderTdLobby(){
  $('tdLobbyStatus').textContent=tdState.players.length+' of '+tdState.maxPlayers+' players joined · '+readyCount+'/'+tdState.players.length+' ready. '+(tdState.players.length>=2?(allReady?'Everyone is ready. Host can start!':'Everyone tap READY when you are set.'):'Share the invite and wait for at least one more player.');
  $('tdReadyToggle').textContent=tdLobbyReady?'✓ YOU ARE READY · TAP TO UNREADY':'🙋 I’M READY';$('tdReadyToggle').setAttribute('aria-pressed',String(tdLobbyReady));
  renderTdSeats('tdLobbySeats');
- const host=tdState.yourSlot===1,canStart=host&&allReady;$('tdEndGame').classList.toggle('hidden',!host);
+ const host=tdState.yourSlot===1,canStart=host&&allReady;
  $('tdStartGame').classList.toggle('hidden',!host);
  $('tdStartGame').disabled=!canStart||tdBusy;
  $('tdStartGame').textContent=tdBusy?'STARTING…':canStart?'START GAME · '+tdState.players.length+' PLAYERS 🚀':host?'WAITING FOR EVERYONE TO BE READY…':'WAITING FOR HOST…';
@@ -722,6 +722,7 @@ function renderTdResults(){
 }
 function renderTdGame(){
  if(!tdState)return;
+ $('tdEndGame').classList.toggle('hidden',tdState.yourSlot!==1);
  $('tdRoomBadge').textContent='ROOM '+tdState.roomCode;
  $('tdTurn').textContent=tdGetPlayer(tdState.currentTurn)?.name||'Player '+tdState.currentTurn;
  $('tdRound').textContent='TURN '+tdState.turnNumber+(tdState.currentTurn===tdState.yourSlot?' · YOUR MOVE':' · WAITING');
