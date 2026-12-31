@@ -369,7 +369,7 @@ $('join').onclick=async()=>{
  if(!/^[A-Z0-9]{6}$/.test(c))return alert('Enter a valid 6-character room code.');
  saveProfile();playerName=n;roomCode=c;
  try{
-  const key=tdPlayerKeyFor(c);
+  const key=tdPlayerKeyFor(c);tdHandRevealed=false;
   const result=await tdCall('td_join',{roomCode:c,playerKey:key,playerName:n,avatar:$('avatar').value});
   if(!result.notFound){tdPlayerKey=key;tdState=result.game;history.replaceState({},'',location.pathname+'?room='+c);await connectTdChannel();show('truthDareLobby');renderTdLobby();await tdRefreshOthers();sfx('join');return}
  }catch(e){alert(e.message);return}
@@ -485,7 +485,7 @@ async function tdCall(action,extra={}){
 }
 async function createTruthDareTable(){
  const n=$('name').value.trim();if(!n)return alert('Add your player name first 🙂');
- playerName=n;saveProfile();roomCode=randomCode();tdPlayerKey=tdPlayerKeyFor(roomCode);
+ playerName=n;saveProfile();roomCode=randomCode();tdHandRevealed=false;tdPlayerKey=tdPlayerKeyFor(roomCode);
  try{
   const result=await tdCall('td_create',{roomCode,playerKey:tdPlayerKey,playerName:n,avatar:$('avatar').value,maxPlayers:Number($('tdCapacity').value)});
   tdState=result.game;history.replaceState({},'',location.pathname+'?room='+roomCode);
@@ -594,7 +594,7 @@ function renderTdGame(){
   else{el.className='td-hand-card private';el.innerHTML='<span>🂠</span><strong>PRIVATE</strong>'}
   $('tdHandCards').appendChild(el);
  }
- $('tdHandCount').textContent=hand.length+' cards · '+rebound+' rebound · '+deny+' deny';
+ $('tdHandCount').textContent=tdHandRevealed?hand.length+' cards · '+rebound+' rebound · '+deny+' deny':hand.length+' cards hidden';
  $('tdToggleHand').textContent=tdHandRevealed?'🙈 HIDE HAND':'👁 REVEAL HAND';
  $('tdToggleHand').setAttribute('aria-pressed',String(tdHandRevealed));
  $('tdEvents').innerHTML='';
@@ -605,7 +605,7 @@ function playTdDealAnimation(){const stage=$('tdDealStage');if(!stage)return;sta
 $('tdToggleHand').onclick=()=>{tdHandRevealed=!tdHandRevealed;if(tdState?.status==='playing')renderTdGame()};
 async function tdDraw(type){
  const targetSlot=Number($('tdTarget').value);if(!targetSlot)return;
- $('tdGameStatus').textContent='Drawing your '+type+' card…';playTdDealAnimation();await tdAction('td_draw',{cardType:type,targetSlot});
+ $('tdGameStatus').textContent='Drawing your '+type+' card…';await tdAction('td_draw',{cardType:type,targetSlot});
 }
 async function tdRespond(response){
  const payload={response};
