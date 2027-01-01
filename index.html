@@ -820,7 +820,7 @@ async function tdRespond(response){
   if(!answer){$('tdGameStatus').textContent='Add your answer before submitting the truth.';return}
   payload.answerText=answer;
  }
- $('tdGameStatus').textContent=response==='accept'?'Submitting your response…':response==='rebound'?'Sending it back…':'Using a Deny card…';
+ $('tdGameStatus').textContent=response==='accept'?'Submitting your response…':'Sending it back…';
  await tdAction('td_respond',payload);
  if(!tdState?.activeChallenge)$('tdTruthAnswer').value='';
 }
