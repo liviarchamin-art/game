@@ -702,8 +702,143 @@ body:not(.light-theme) .td-chat-messages{background:#171615;border-color:#40362e
 body:not(.light-theme) .td-chat-line{color:#fff;background:#242220;border-color:#40362e}
 body:not(.light-theme) .footer{color:#a89a8d}
 
+
+/* Final responsive pass · keep the playing surface comfortable on every screen */
+#truthDare .td-board{
+ grid-template-columns:minmax(66px,.82fr) minmax(0,2.65fr) minmax(66px,.82fr);
+ grid-template-rows:minmax(64px,auto) minmax(215px,auto) auto minmax(64px,auto) auto auto auto auto;
+ gap:10px;align-items:stretch;padding:16px;border-radius:25px;max-width:1080px;
+}
+#truthDare .td-seat:nth-child(1){grid-column:2;grid-row:1}
+#truthDare .td-seat:nth-child(2){grid-column:3;grid-row:2}
+#truthDare .td-seat:nth-child(3){grid-column:2;grid-row:4}
+#truthDare .td-seat:nth-child(4){grid-column:1;grid-row:2}
+#truthDare .td-board[data-player-count="2"] .td-seat:nth-child(2){grid-column:2;grid-row:4}
+#truthDare #tdDealStage{grid-column:2;grid-row:2;min-width:0;min-height:215px;width:100%;height:100%;border-radius:19px}
+#truthDare #tdGameStatus{grid-column:2;grid-row:3;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center}
+#truthDare .td-rack-heading{grid-column:1/4;grid-row:5;padding-top:4px}
+#truthDare .td-question-rack{grid-column:1/4;grid-row:6;min-width:0;justify-content:center;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#fb923c #272727}
+#truthDare .td-choice-row{grid-column:1/4;grid-row:7;min-width:0}
+#truthDare #tdTruthAnswerWrap{grid-column:2;grid-row:7;min-width:0;margin:0}
+#truthDare #tdResponseActions{grid-column:2;grid-row:8;min-width:0;align-self:center;gap:10px}
+#truthDare #tdResponseActions .btn{flex:1 1 145px}
+#truthDare .td-howto{max-width:720px}
+#truthDare .td-hand{
+ width:min(100%,560px);margin:14px auto 10px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:15px;
+ border:1px solid #fed7aa;border-radius:17px;background:linear-gradient(110deg,#fff,#fff7ed);
+ box-shadow:0 8px 24px #1717170c;
+}
+#truthDare .td-hand-title{flex:1;min-width:0}
+#truthDare .td-hand-title>strong{font-size:.72rem;letter-spacing:.08em}
+#truthDare .td-hand-cards{flex:0 0 auto}
+#truthDare .td-hand-card{min-width:66px;min-height:78px;border-radius:12px;font-size:1.35rem}
+#truthDare .td-hand-card strong{font-size:.62rem}
+#truthDare .td-hand .note{display:block;margin:0;max-width:180px;font-size:.73rem;line-height:1.4}
+#truthDare .td-selectable{user-select:none;-webkit-tap-highlight-color:transparent}
+#truthDare .td-seat.is-selected-target:after{content:"TARGET";display:block;margin-top:4px;color:#c2410c;font-size:.52rem;font-weight:950;letter-spacing:.12em}
+#truthDare .td-seat.is-target:after{content:"CHALLENGE TARGET";display:block;margin-top:4px;color:#c2410c;font-size:.5rem;font-weight:950;letter-spacing:.08em}
+#truthDare #tdTargetHelper{font-weight:750}
+#truthDare .td-challenge-card{width:min(100%,480px);margin-inline:auto}
+#truthDare .td-question-slot{flex:1 1 0;max-width:175px;min-width:0;min-height:112px;padding:11px 10px}
+#truthDare .td-question-slot .slot-index{font-size:.55rem}
+#truthDare .td-question-slot .slot-prompt{font-size:clamp(.63rem,1vw,.78rem)}
+#truthDare .td-dare-card{min-width:min(100%,220px);min-height:54px;border-radius:14px!important}
+#truthDare .td-state-message{line-height:1.5}
+#tdSocialDock{scroll-margin-top:18px}
+.td-social-panel{padding:clamp(14px,2vw,22px)}
+.td-chat-compose{display:flex;gap:9px;align-items:center}
+.td-chat-compose .field{min-width:0;flex:1;margin:0}
+.td-chat-compose .btn{flex:0 0 auto}
+.top>div:last-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.top .tag{white-space:nowrap}
+.home-tile,.card,.td-social-panel,.td-seat,.td-question-slot,.td-hand{backface-visibility:hidden}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 22px);padding-top:12px}
+ .top{gap:10px;margin-bottom:24px}
+ .top>div:last-child{flex:1 1 100%;justify-content:flex-start}
+ .top .tag{margin-left:auto}
+ .hero{margin-bottom:22px}
+ #truthDare{padding:clamp(12px,3vw,20px)}
+ #truthDare .td-board{
+  grid-template-columns:minmax(62px,.75fr) minmax(0,2fr) minmax(62px,.75fr);
+  grid-template-rows:minmax(58px,auto) minmax(180px,auto) auto minmax(58px,auto) auto auto auto auto;
+  gap:7px;padding:10px;border-radius:20px;
+ }
+ #truthDare .td-seat{min-height:56px;padding:7px 4px}
+ #truthDare .td-seat strong{font-size:.7rem;line-height:1.2;overflow-wrap:anywhere}
+ #truthDare .td-seat small{font-size:.55rem;line-height:1.25}
+ #truthDare .td-seat .tiny{font-size:.52rem}
+ #truthDare .td-seat-card{width:15px;height:21px;font-size:.58rem}
+ #truthDare #tdDealStage{min-height:180px}
+ #truthDare .td-challenge-card{min-height:155px;padding:14px 10px}
+ #truthDare .td-card-text{font-size:clamp(.88rem,2.4vw,1.08rem);line-height:1.35}
+ #truthDare .td-question-rack{gap:7px;justify-content:flex-start;padding:7px 6px 12px;scroll-snap-type:x proximity}
+ #truthDare .td-question-slot{flex:0 0 clamp(112px,30vw,145px);max-width:none;min-height:105px;scroll-snap-align:start}
+ #truthDare .td-question-slot .slot-prompt{font-size:.68rem}
+ #truthDare .td-rack-heading{padding-inline:4px}
+ #truthDare .td-rack-heading strong{font-size:.68rem}
+ #truthDare .td-rack-heading span{font-size:.55rem;text-align:center}
+ #truthDare .td-rack-heading small{font-size:.6rem}
+ #truthDare .td-hand{width:100%;padding:11px 12px;gap:10px}
+ #truthDare .td-hand .note{max-width:130px;font-size:.66rem}
+ .td-social-panel{margin-top:14px}
+}
+@media(max-width:480px){
+ .wrap{width:calc(100% - 16px)}
+ .top{padding:9px 10px}
+ .top>div:last-child{gap:6px}
+ .sound-toggle,.lobby-music-toggle{padding:8px 9px;font-size:.67rem}
+ .tag{font-size:.63rem;padding:7px 9px}
+ .hero h1{font-size:clamp(2.55rem,13vw,3.7rem)}
+ .hero p{font-size:.9rem;line-height:1.55}
+ .hero-fun{gap:6px}
+ .hero-fun span{font-size:.61rem;padding:7px 8px}
+ .card{padding:17px;border-radius:19px}
+ .profile-row{grid-template-columns:1fr}
+ .home-layout{grid-template-columns:1fr}
+ #truthDare .td-arcade-heading{gap:8px;margin-bottom:12px}
+ #truthDare .td-howto{font-size:.78rem}
+ #truthDare .td-board{
+  grid-template-columns:minmax(57px,.72fr) minmax(0,2fr) minmax(57px,.72fr);
+  grid-template-rows:minmax(54px,auto) minmax(165px,auto) auto minmax(54px,auto) auto auto auto auto;
+  gap:5px;padding:7px;border-radius:16px;
+ }
+ #truthDare .td-seat{min-height:50px;padding:5px 2px;border-radius:10px}
+ #truthDare .td-seat strong{font-size:.62rem}
+ #truthDare .td-seat small{font-size:.49rem}
+ #truthDare .td-seat .tiny{font-size:.46rem}
+ #truthDare .td-seat-card{width:12px;height:18px;font-size:.5rem}
+ #truthDare #tdDealStage{min-height:165px;border-radius:13px}
+ #truthDare .td-challenge-card{min-height:140px;padding:11px 7px}
+ #truthDare .td-card-label{font-size:.58rem}
+ #truthDare .td-card-text{font-size:.85rem}
+ #truthDare #tdGameStatus{padding:7px 6px;font-size:.62rem}
+ #truthDare .td-rack-heading strong{font-size:.61rem}
+ #truthDare .td-rack-heading span{font-size:.49rem;line-height:1.35}
+ #truthDare .td-rack-heading small{font-size:.55rem}
+ #truthDare .td-question-slot{flex-basis:118px;min-height:98px;padding:8px}
+ #truthDare .td-question-slot .slot-index{font-size:.48rem}
+ #truthDare .td-question-slot .slot-prompt{font-size:.63rem;line-height:1.25}
+ #truthDare .td-dare-card{min-height:48px;font-size:.65rem}
+ #truthDare #tdResponseActions{flex-wrap:wrap}
+ #truthDare #tdResponseActions .btn{flex:1 1 100%;min-height:44px}
+ #truthDare .td-hand{flex-wrap:wrap;justify-content:flex-start}
+ #truthDare .td-hand-title{flex:1 1 100%}
+ #truthDare .td-hand .note{max-width:none;flex:1}
+ .td-social-head{gap:9px}
+ .td-voice-actions{gap:8px}
+ .td-chat-compose .btn{padding:12px 13px}
+}
+@media(hover:none){
+ .home-tile:hover,.td-question-slot:not(:disabled):hover,.td-seat.td-selectable:hover{transform:none}
+ .td-question-slot:not(:disabled):active,.td-seat.td-selectable:active{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .top,.hero .eyebrow,.hero-fun span,.home-tile,#truthDare .td-seat,#truthDare .td-question-slot{animation:none!important;transition:none!important}
+}
+
 </style></head>
-<body><div class="wrap">
+<body class="light-theme"><div class="wrap">
 <header class="top"><div class="brand">TWO <span>PEAS</span> ✦</div><div style="display:flex;align-items:center;gap:8px"><button class="sound-toggle" id="themeToggle" type="button" aria-pressed="false">☀️ LIGHT MODE</button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 SOUND ON</button><button class="lobby-music-toggle" id="lobbyMusicToggle" type="button" aria-pressed="true" title="Original soothing music plays in the Truth or Dare lobby">♫ LOBBY MUSIC ON</button><div class="tag">ONE BRAINCELL CLUB 🧠</div></div></header><div class="floaties" aria-hidden="true"><i>💗</i><i>🫛</i><i>✨</i><i>💌</i></div>
 <section class="hero"><span class="eyebrow">🫛 WELCOME TO THE TWO PEAS CLUB</span><h1>Pick your kind<br>of <span class="gradient">chaos.</span></h1><p>Play a two-player Couple Quiz or invite up to three friends to a Question &amp; Dare table. Easy rules, funny moments, zero pressure.</p><div class="hero-fun"><span>💞 COUPLE QUIZ · 2 PLAYERS</span><span>🃏 QUESTION &amp; DARE · 2–4</span><span>🎙️ LIVE CHAT</span></div></section>
 <main>
@@ -737,15 +872,15 @@ body:not(.light-theme) .footer{color:#a89a8d}
 <div class="td-question-rack" id="tdQuestionSlots" aria-label="Your four private question card slots"></div>
 <button class="btn secondary td-draw-question" id="tdDrawQuestion">➕ DRAW A QUESTION CARD</button>
 <div class="td-custom-question"><label for="tdCustomQuestion">🔥 ASK YOUR OWN QUESTION</label><textarea class="field" id="tdCustomQuestion" maxlength="300" placeholder="Type literally any question… funny, bold, curious or a little spicy 😭"></textarea><button class="btn" id="tdAskCustom">SEND MY QUESTION 💌</button></div>
-<div class="td-choice-row"><button class="btn td-dare-card" id="tdDare">⚡ DARE CARD · SEND</button></div>
+<div class="td-choice-row" id="tdChoiceRow"><button class="btn td-dare-card" id="tdDare">⚡ DARE CARD · SEND</button></div>
 <p class="note">Choose any other player, play one of your private Question cards, or write your own. You start with two Question cards and can draw one extra per turn, up to four slots.</p>
 </div>
 <div class="td-deal-stage" id="tdDealStage"><div class="td-deck-pile" aria-hidden="true"><span>🂠</span><small>THE DECK</small></div><div class="td-deal-hand" id="tdDealHand" aria-hidden="true">🫳</div><div class="td-flying-card" id="tdFlyingCard" aria-hidden="true">🂠</div><div class="td-card-stage"><div class="td-card back td-challenge-card" id="tdChallengeCard"><div class="td-card-icon" id="tdChallengeIcon">🫛</div><div class="td-card-label" id="tdChallengeLabel">THE TABLE IS READY</div><div class="td-card-text" id="tdChallengeText">The active challenge will appear here.</div></div></div></div>
 <div class="td-state-message" id="tdGameStatus">Waiting for the first card…</div>
 <div class="td-answer-wrap hidden" id="tdTruthAnswerWrap"><label for="tdTruthAnswer">YOUR ANSWER · THE WHOLE TABLE CAN SEE THIS</label><textarea class="field" id="tdTruthAnswer" maxlength="400" placeholder="Type your answer here…"></textarea></div><div class="td-play-actions hidden" id="tdResponseActions"><button class="btn" id="tdAccept">✅ ACCEPT & COMPLETE</button><button class="btn rebound" id="tdRebound">↩️ REBOUND</button></div>
-<div class="td-hand"><div class="td-hand-title"><strong>↩️ YOUR REBOUND CARD</strong><div class="td-hand-tools"><span class="tiny" id="tdHandCount">1 REBOUND CARD</span></div></div><div class="td-hand-cards td-power-rack" id="tdHandCards" aria-label="Your two private power cards"></div><p class="note">Keep your Rebound card for a challenge you want to send back.</p></div></div>
+</div></div>
+<div class="td-hand"><div class="td-hand-title"><strong>↩️ YOUR REBOUND CARD</strong><div class="td-hand-tools"><span class="tiny" id="tdHandCount">1 REBOUND CARD</span></div></div><div class="td-hand-cards td-power-rack" id="tdHandCards" aria-label="Your two private power cards"></div><p class="note">Keep your Rebound card for a challenge you want to send back.</p></div>
 <div class="memory-shelf"><h3>📜 Table activity</h3><div class="td-event-feed" id="tdEvents"></div></div><button class="btn secondary hidden" id="tdEndGame" type="button" style="width:100%;margin-top:12px">🏁 END GAME & REVEAL SCORES</button>
->
 <button class="btn secondary" id="tdLeave" style="width:100%;margin-top:14px">← LEAVE TABLE</button>
 </section><section class="card hidden" id="tdFinished"><div class="eyebrow">TWO PEAS · FINAL SCORES</div><h2 id="tdWinnerTitle">THE CHAOS LEGEND 🏆</h2><p class="sub" id="tdWinnerSub">The final scores are ready.</p><div class="td-final-score-list" id="tdFinalScores"></div><div class="memory-shelf"><h3>😂 ANSWER HIGHLIGHTS</h3><div class="td-event-feed" id="tdFunnyAnswers"></div></div><button class="btn" id="tdFinishedHome" type="button" style="width:100%;margin-top:14px">BACK TO HOME</button></section><section class="card hidden" id="waiting"><div class="screen-kicker">💞 COUPLE QUIZ</div><h2>Answers locked in 🔒</h2><p class="sub">Your answers are submitted. Now we wait for your favourite human to finish their mission.</p><div class="status" id="waitStatus">Checking for your partner…</div><p class="note">This page checks for the other submission automatically. You can leave it open.</p></section>
 <section class="card hidden" id="results"><div class="screen-kicker">🏆 COUPLE QUIZ RESULTS</div><h2>The results are in 👀</h2><p class="sub">A completely unofficial measurement of how similarly your two braincells operate.</p><div class="score" id="score">—</div><div class="tiny">compatibility vibes</div><div id="achievementList"></div><div class="result-list" id="resultList"></div><div class="actions"><button class="btn" id="copy">Copy results 📋</button><button class="btn secondary" id="restart">Back home</button></div></section>
@@ -1038,11 +1173,12 @@ function renderTdGame(){
  $('tdRound').textContent='TURN '+tdState.turnNumber+(tdState.currentTurn===tdState.yourSlot?' · YOUR MOVE':' · WAITING');
  $('tdDeckCount').textContent=tdState.deckCount+' cards left';$('tdDiscardCount').textContent=tdState.discardCount+' discarded';
  renderTdSeats('tdPlayers');
+ const board=$('tdPlayers').closest('.td-board');if(board)board.dataset.playerCount=String(tdState.maxPlayers);
  const challenge=tdState.activeChallenge,myTurn=tdState.currentTurn===tdState.yourSlot,isTarget=challenge&&challenge.targetSlot===tdState.yourSlot;
  const challengeKey=challenge?challenge.cardId+':'+challenge.challengerSlot+':'+challenge.targetSlot+':'+tdState.turnNumber:'';
  const challengeChanged=challengeKey!==tdLastChallengeKey;
  if(challengeChanged){$('tdTruthAnswer').value='';tdLastChallengeKey=challengeKey}
- $('tdDrawPanel').classList.toggle('hidden',!myTurn||!!challenge);
+ $('tdDrawPanel').classList.remove('hidden');
  const targetSelect=$('tdTarget'),previousTarget=targetSelect.value;targetSelect.innerHTML='';
  tdState.players.filter(p=>p.slot!==tdState.yourSlot).forEach(p=>{const opt=document.createElement('option');opt.value=String(p.slot);opt.textContent=tdPlayerLabel(p);targetSelect.appendChild(opt)});
  if([...targetSelect.options].some(o=>o.value===previousTarget))targetSelect.value=previousTarget;
@@ -1081,7 +1217,7 @@ function renderTdGame(){
    $('tdChallengeText').textContent=lastAnswer?lastAnswer.text:(myTurn?'Pick a player, then choose a Question or Dare card.':'The card stays here until the next player makes a move.');
   $('tdGameStatus').textContent=myTurn?'YOUR TURN — tap a player, then play a Question card or Dare.':'WAITING — '+(tdGetPlayer(tdState.currentTurn)?.name||'the next player')+' is choosing a player and card.';
  }
- $('tdResponseActions').classList.toggle('hidden',!isTarget);
+ $('tdChoiceRow').classList.toggle('hidden',!!challenge);$('tdResponseActions').classList.toggle('hidden',!isTarget);
  $('tdTruthAnswerWrap').classList.toggle('hidden',!isTarget||challenge?.type!=='truth');
  $('tdAccept').textContent=challenge?.type==='truth'?'📝 SUBMIT QUESTION ANSWER':'✅ DONE — DARE COMPLETE';
  const hand=tdState.yourHand||[],rebound=hand.includes('rebound');
