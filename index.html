@@ -447,12 +447,12 @@ body.light-theme{color:#20394b;background:radial-gradient(ellipse at 8% 4%,#e5f5
 <div class="td-question-rack" id="tdQuestionSlots" aria-label="Your four private question card slots"></div>
 <button class="btn secondary td-draw-question" id="tdDrawQuestion">➕ DRAW A QUESTION CARD</button>
 <div class="td-custom-question"><label for="tdCustomQuestion">🔥 ASK YOUR OWN QUESTION</label><textarea class="field" id="tdCustomQuestion" maxlength="300" placeholder="Type literally any question… funny, bold, curious or a little spicy 😭"></textarea><button class="btn" id="tdAskCustom">SEND MY QUESTION 💌</button></div>
-<div class="td-choice-row"><button class="btn" id="tdDare">⚡ DRAW A DARE CARD</button></div>
+<div class="td-choice-row"><button class="btn td-dare-card" id="tdDare">⚡ DARE CARD · SEND</button></div>
 <p class="note">Choose any other player, play one of your private Question cards, or write your own. You start with two Question cards and can draw one extra per turn, up to four slots.</p>
 </div>
 <div class="td-deal-stage" id="tdDealStage"><div class="td-deck-pile" aria-hidden="true"><span>🂠</span><small>THE DECK</small></div><div class="td-deal-hand" id="tdDealHand" aria-hidden="true">🫳</div><div class="td-flying-card" id="tdFlyingCard" aria-hidden="true">🂠</div><div class="td-card-stage"><div class="td-card back td-challenge-card" id="tdChallengeCard"><div class="td-card-icon" id="tdChallengeIcon">🫛</div><div class="td-card-label" id="tdChallengeLabel">THE TABLE IS READY</div><div class="td-card-text" id="tdChallengeText">The active challenge will appear here.</div></div></div></div>
 <div class="td-state-message" id="tdGameStatus">Waiting for the first card…</div>
-<div class="td-answer-wrap hidden" id="tdTruthAnswerWrap"><label for="tdTruthAnswer">YOUR ANSWER · THE WHOLE TABLE CAN SEE THIS</label><textarea class="field" id="tdTruthAnswer" maxlength="400" placeholder="Type your answer here…"></textarea></div><div class="td-play-actions hidden" id="tdResponseActions"><button class="btn" id="tdAccept">✅ ACCEPT & COMPLETE</button><button class="btn rebound" id="tdRebound">↩️ REBOUND</button><button class="btn deny" id="tdDeny">🚫 DENY</button></div>
+<div class="td-answer-wrap hidden" id="tdTruthAnswerWrap"><label for="tdTruthAnswer">YOUR ANSWER · THE WHOLE TABLE CAN SEE THIS</label><textarea class="field" id="tdTruthAnswer" maxlength="400" placeholder="Type your answer here…"></textarea></div><div class="td-play-actions hidden" id="tdResponseActions"><button class="btn" id="tdAccept">✅ ACCEPT & COMPLETE</button><button class="btn rebound" id="tdRebound">↩️ REBOUND</button></div>
 <div class="td-hand"><div class="td-hand-title"><strong>↩️ YOUR REBOUND CARD</strong><div class="td-hand-tools"><span class="tiny" id="tdHandCount">2 power cards hidden</span><button type="button" class="td-hand-toggle" id="tdToggleHand" aria-pressed="false">👁 REVEAL POWER CARDS</button></div></div><div class="td-hand-cards td-power-rack" id="tdHandCards" aria-label="Your two private power cards"></div><p class="note">Keep your Rebound card for a challenge you want to send back.</p></div></div>
 <div class="memory-shelf"><h3>📜 Table activity</h3><div class="td-event-feed" id="tdEvents"></div></div><button class="btn secondary hidden" id="tdEndGame" type="button" style="width:100%;margin-top:12px">🏁 END GAME & REVEAL SCORES</button>
 >
@@ -708,7 +708,9 @@ function renderTdSeats(containerId){
   if(tdState.activeChallenge?.targetSlot===seat)node.classList.add('is-target');else if(!tdState.activeChallenge&&tdState.currentTurn===seat)node.classList.add('is-turn');
   const presence=tdPresence.find(x=>x.slot===seat),online=!!presence;node.innerHTML='<span class="tiny">SEAT '+seat+'</span><strong>'+escapeText(p?tdPlayerLabel(p):'🪑 Open seat')+'</strong><small>'+(p?(p.slot===tdState.yourSlot?'YOU · ':'')+p.score+' completed · '+(online?'ONLINE':'OFFLINE')+(presence?.ready?' · READY':''):'Waiting for a player')+'</small>';
   if(containerId==='tdLobbySeats'&&tdState.yourSlot===1&&p&&p.slot!==1){const kick=document.createElement('button');kick.type='button';kick.className='td-kick-player';kick.textContent='REMOVE';kick.setAttribute('aria-label','Remove '+p.name+' from lobby');kick.onclick=event=>{event.stopPropagation();if(confirm('Remove '+p.name+' from this lobby?'))tdAction('td_kick',{targetSlot:seat})};node.appendChild(kick)}
-  container.appendChild(node);
+  const cards=document.createElement('div');cards.className='td-seat-cards';
+   if(p){if(p.slot===tdState.yourSlot){if((tdState.yourHand||[]).includes('rebound')){const own=document.createElement('div');own.className='td-seat-card';own.textContent='↩';own.title='Your Rebound card';cards.appendChild(own)}}else{for(let i=0;i<2;i++){const back=document.createElement('div');back.className='td-seat-card';back.textContent='🂠';cards.appendChild(back)}}}
+   node.appendChild(cards);container.appendChild(node);
  }
 }
 function renderTdLobby(){
@@ -771,7 +773,7 @@ function renderTdGame(){
   $('tdChallengeLabel').textContent=(challenge.type==='truth'?'QUESTION CARD':'DARE CARD')+' · '+(challenge.reboundUsed?'REBOUNDED ONCE':'CHALLENGE');
   $('tdChallengeText').textContent=challenge.text;
   if(challengeChanged){playTdDealAnimation();$('tdChallengeCard').classList.remove('flipping');void $('tdChallengeCard').offsetWidth;$('tdChallengeCard').classList.add('flipping');sfx('win')}
-  $('tdGameStatus').innerHTML=isTarget?'<span class="td-waiting-label"><i class="td-waiting-dot"></i> YOUR TURN</span><br>'+(challenge.type==='truth'?'Answer the question, or use Rebound/Deny.':'Complete the dare, or use Rebound/Deny.'):'<span class="td-waiting-label"><i class="td-waiting-dot"></i> CARD SELECTED · TABLE WAITING</span><br>'+escapeText(tdGetPlayer(challenge.challengerSlot)?.name||'A player')+' played a '+(challenge.type==='truth'?'question':'dare')+' for <strong>'+escapeText(tdGetPlayer(challenge.targetSlot)?.name||'the target')+'</strong>. Everyone waits until they respond.';
+  $('tdGameStatus').innerHTML=isTarget?'<span class="td-waiting-label"><i class="td-waiting-dot"></i> YOUR TURN</span><br>'+(challenge.type==='truth'?'Answer the question, or use Rebound.':'Complete the dare, or use Rebound.'):'<span class="td-waiting-label"><i class="td-waiting-dot"></i> CARD SELECTED · TABLE WAITING</span><br>'+escapeText(tdGetPlayer(challenge.challengerSlot)?.name||'A player')+' played a '+(challenge.type==='truth'?'question':'dare')+' for <strong>'+escapeText(tdGetPlayer(challenge.targetSlot)?.name||'the target')+'</strong>. Everyone waits until they respond.';
  }else{
   $('tdChallengeCard').className='td-card back td-challenge-card';
   $('tdChallengeIcon').textContent=myTurn?'🃏':'⏳';
@@ -782,26 +784,18 @@ function renderTdGame(){
  $('tdResponseActions').classList.toggle('hidden',!isTarget);
  $('tdTruthAnswerWrap').classList.toggle('hidden',!isTarget||challenge?.type!=='truth');
  $('tdAccept').textContent=challenge?.type==='truth'?'📝 SUBMIT QUESTION ANSWER':'✅ DONE — DARE COMPLETE';
- const hand=tdState.yourHand||[],rebound=hand.filter(x=>x==='rebound').length,deny=hand.filter(x=>x==='deny').length;
+ const hand=tdState.yourHand||[],rebound=hand.includes('rebound');
  $('tdRebound').disabled=!isTarget||!rebound||challenge?.reboundUsed||tdBusy;
- $('tdDeny').disabled=!isTarget||!deny||tdBusy;$('tdAccept').disabled=!isTarget||tdBusy;
+ $('tdAccept').disabled=!isTarget||tdBusy;
  $('tdHandCards').innerHTML='';
- for(let i=0;i<2;i++){
-  const type=hand[i],el=document.createElement('div');
-  if(!type){el.className='td-hand-card used';el.innerHTML='✦<strong>EMPTY</strong>'}
-  else if(tdHandRevealed){el.className='td-hand-card '+type;el.innerHTML=type==='rebound'?'↩️<strong>REBOUND</strong>':'🚫<strong>DENY</strong>'}
-  else{el.className='td-hand-card private';el.innerHTML='<span>🂠</span><strong>PRIVATE</strong>'}
-  $('tdHandCards').appendChild(el);
- }
- $('tdHandCount').textContent=tdHandRevealed?hand.length+' power cards · '+rebound+' rebound · '+deny+' deny':hand.length+' power cards hidden';
- $('tdToggleHand').textContent=tdHandRevealed?'🙈 HIDE POWER CARDS':'👁 REVEAL POWER CARDS';
- $('tdToggleHand').setAttribute('aria-pressed',String(tdHandRevealed));
+ const ownCard=document.createElement('div');ownCard.className='td-hand-card'+(rebound?'':' used');ownCard.innerHTML=rebound?'↩️<strong>REBOUND</strong>':'✦<strong>USED</strong>';
+ $('tdHandCards').appendChild(ownCard);
  $('tdEvents').innerHTML='';
  (tdState.events||[]).forEach(evt=>{const el=document.createElement('div');el.className='td-event';el.textContent=evt.text;$('tdEvents').appendChild(el)});
  if(!tdState.events?.length)$('tdEvents').textContent='The first card is waiting to be played.';
 }
 function playTdDealAnimation(){const stage=$('tdDealStage');if(!stage)return;stage.classList.remove('dealing');void stage.offsetWidth;stage.classList.add('dealing');setTimeout(()=>stage.classList.remove('dealing'),900)}
-$('tdToggleHand').onclick=()=>{tdHandRevealed=!tdHandRevealed;if(tdState?.status==='playing')renderTdGame()};
+
 async function tdDraw(type,extra={}){
  const targetSlot=Number($('tdTarget').value);if(!targetSlot)return;
  $('tdDare').disabled=true;$('tdAskCustom').disabled=true;
@@ -833,7 +827,7 @@ $('lobbyMusicToggle').onclick=()=>{lobbyMusicOn=!lobbyMusicOn;updateLobbyMusicBu
 $('tdCopyCode').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);$('tdCopyCode').textContent='COPIED ✓'}catch(e){alert('Room code: '+roomCode)}};
 $('tdShareCode').onclick=async()=>{const url=location.origin+location.pathname+'?room='+roomCode;const payload={title:'Join my TWO PEAS card table 🃏',text:'Join my Question or Dare table with code '+roomCode,url};try{if(navigator.share)await navigator.share(payload);else{await navigator.clipboard.writeText(payload.text+' '+url);$('tdShareCode').textContent='INVITE COPIED ✓'}}catch(e){}};
 $('tdDare').onclick=()=>tdDraw('dare');$('tdAskCustom').onclick=tdAskCustomQuestion;$('tdDrawQuestion').onclick=()=>tdAction('td_question_draw');
-$('tdAccept').onclick=()=>tdRespond('accept');$('tdRebound').onclick=()=>tdRespond('rebound');$('tdDeny').onclick=()=>tdRespond('deny');
+$('tdAccept').onclick=()=>tdRespond('accept');$('tdRebound').onclick=()=>tdRespond('rebound');
 function appendTdChat(message,local=false){
  const log=$('tdChatMessages');if(!log)return;
  const empty=log.querySelector('.td-chat-empty');if(empty)empty.remove();
