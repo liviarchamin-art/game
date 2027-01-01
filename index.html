@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7fbff">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9f6">
 <title>Two Peas — One Braincell Club</title>
 <style>
 :root{color-scheme:dark;--bg:#10091f;--panel:rgba(35,22,61,.78);--line:rgba(255,255,255,.12);--pink:#ff6db5;--purple:#a78bfa;--cyan:#67e8f9;--muted:#b8accb;--white:#fff}
@@ -1185,7 +1185,7 @@ function renderTdGame(){
  targetSelect.disabled=!myTurn||!!challenge||tdBusy;
  document.querySelectorAll('#tdPlayers .td-seat').forEach(el=>el.classList.toggle('is-selected-target',el.dataset.slot===String(targetSelect.value)&&myTurn&&!challenge));
  const targetPlayer=tdGetPlayer(Number(targetSelect.value)),targetHelper=$('tdTargetHelper');
- if(targetHelper)targetHelper.textContent=targetPlayer?'TARGET: '+targetPlayer.name+' · Tap another player to change.':'Tap a player around the table to choose a target.';
+ if(targetHelper)targetHelper.textContent=challenge?'A challenge is active. Your cards stay visible while the target responds.':!myTurn?'Waiting for '+(tdGetPlayer(tdState.currentTurn)?.name||'the next player')+'. Your cards stay visible.':targetPlayer?'TARGET: '+targetPlayer.name+' · Tap another player to change.':'Tap a player around the table to choose a target.';
  const questionRack=$('tdQuestionSlots');questionRack.innerHTML='';
  const questionHand=tdState.yourQuestionHand||[];
  questionHand.forEach((card,i)=>{
