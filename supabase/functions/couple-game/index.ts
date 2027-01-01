@@ -115,7 +115,7 @@ const cleanName = (value: unknown) => String(value || "").trim().slice(0, 30);
 const cleanAvatar = (value: unknown) => String(value || "🫛").slice(0, 20);
 
 function makeHand() {
-  return shuffle(["rebound", "deny"]);
+  return ["rebound"];
 }
 function makeDeck() {
   const deck = [
@@ -140,7 +140,7 @@ function makeQuestionHand(state: any) {
 function ensureCardSetup(state: any) {
   state.questionDrawnAt = state.questionDrawnAt || {};
   for (const player of state.players || []) {
-    const powers = Array.from(new Set((player.hand || []).filter((card: string) => ["rebound", "deny"].includes(card))));
+    const powers = Array.from(new Set((player.hand || []).filter((card: string) => ["rebound"].includes(card))));
     player.hand = powers.slice(0, 2);
     if (!Array.isArray(player.questionHand)) {
       player.questionHand = makeQuestionHand(state);
@@ -438,7 +438,7 @@ Deno.serve(async (req: Request) => {
             const challenge = state.activeChallenge;
             if (challenge.targetSlot !== player.slot) throw new ApiError("This challenge is not aimed at you.");
             const response = String(body.response || "");
-            if (!["accept", "rebound", "deny"].includes(response)) throw new ApiError("Choose Accept, Rebound or Deny.");
+            if (!["accept", "rebound"].includes(response)) throw new ApiError("Choose Accept or Rebound.");
             if (response === "rebound") {
               if (challenge.reboundUsed) throw new ApiError("This challenge has already been rebounded once.");
               const cardIndex = player.hand.indexOf("rebound");
@@ -447,19 +447,6 @@ Deno.serve(async (req: Request) => {
               challenge.reboundUsed = true;
               challenge.targetSlot = challenge.challengerSlot;
               addEvent(state, player.name + " used REBOUND. The challenge went back!");
-            } else if (response === "deny") {
-              const cardIndex = player.hand.indexOf("deny");
-              if (cardIndex < 0) throw new ApiError("You have no Deny cards left.");
-              player.hand.splice(cardIndex, 1);
-              state.discard.push(challenge.sourceCard || { id: challenge.cardId, type: challenge.type, text: challenge.text });
-              if (challenge.type === "truth" && Number.isInteger(challenge.questionSlotIndex)) {
-                const challenger = state.players.find((p: any) => p.slot === challenge.challengerSlot);
-                if (challenger) challenger.questionHand[challenge.questionSlotIndex] = drawQuestionCard(state);
-              }
-              state.activeChallenge = null;
-              state.currentTurn = nextSlot(state, challenge.challengerSlot);
-              state.turnNumber += 1;
-              addEvent(state, player.name + " used DENY. Challenge blocked.");
             } else {
               const answerText = String(body.answerText || "").trim().slice(0, 400);
               if (challenge.type === "truth" && !answerText) {
