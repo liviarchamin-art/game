@@ -412,6 +412,98 @@ body.light-theme{color:#20394b;background:radial-gradient(ellipse at 8% 4%,#e5f5
 .td-hand .td-hand-tools{display:none}.td-hand .td-hand-cards{display:flex;justify-content:center}.td-hand-card{min-width:90px;min-height:72px;border-radius:13px;background:linear-gradient(145deg,#fff,#eaf6ef);border:2px solid #27966b;color:#23764f;display:grid;place-items:center;gap:2px;font-size:1.2rem;box-shadow:0 6px 15px #42647b18}.td-hand-card strong{font-size:.72rem}
 @media(max-width:650px){.td-board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:8px}.td-board-seats .td-seat:nth-child(1){grid-column:1/3;grid-row:1}.td-board-seats .td-seat:nth-child(2){grid-column:2;grid-row:2}.td-board-seats .td-seat:nth-child(3){grid-column:1/3;grid-row:4}.td-board-seats .td-seat:nth-child(4){grid-column:1;grid-row:2}.td-center-table{grid-column:1/3;grid-row:3;padding:10px}.td-center-table .td-deal-stage{min-height:180px}.td-center-table .td-card-stage{min-height:160px}}
 .td-dare-card{min-width:116px;min-height:104px;max-width:145px;white-space:normal;line-height:1.25;border:2px solid #4d9cc5!important;border-radius:13px!important;background:linear-gradient(145deg,#dff4ff,#8ed0f0)!important;color:#174e6d!important;box-shadow:0 7px 15px #287fa526!important;text-shadow:none!important}
+
+/* FULL-BLEED ARCADE TABLE — screenshot-inspired card layout */
+body:has(#truthDare:not(.hidden)){background:#08151e!important;color:#f3eee2!important;overflow-x:hidden}
+body:has(#truthDare:not(.hidden)):before{opacity:.12;background-image:radial-gradient(#9eb9b7 .65px,transparent .65px);background-size:27px 27px}
+body:has(#truthDare:not(.hidden)) .wrap{width:100%;max-width:none;padding:12px 12px 34px}
+body:has(#truthDare:not(.hidden)) .top{display:none}
+#truthDare{width:100%;max-width:none;margin:0;padding:0 0 18px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+#truthDare:before,#truthDare:after{display:none}
+.td-arcade-heading{min-height:128px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;margin:0 auto 12px}
+.td-arcade-heading>div{display:grid;justify-items:center;gap:8px}
+.td-deck-kicker{font-size:.78rem;font-weight:950;letter-spacing:.17em;color:#e7c98b}
+.td-deck-kicker:before{content:"";display:block;width:82px;height:5px;border-radius:9px;background:#e7c98b;margin:0 auto 12px;box-shadow:0 0 16px #e7c98b55}
+.td-arcade-heading h2{margin:0!important;font-size:clamp(1.65rem,6vw,3.3rem);line-height:1.04;letter-spacing:-.035em;color:#f5f0e7;text-shadow:0 3px 18px #0009}
+.td-arcade-heading .profile-chip{font-size:.58rem;letter-spacing:.12em;padding:5px 9px;color:#b9c9c4;background:#10252d;border-color:#b4d0c51c}
+#truthDare .td-board{display:grid;grid-template-columns:minmax(74px,1fr) minmax(0,2.4fr) minmax(74px,1fr);grid-template-rows:72px minmax(235px,auto) 55px 72px auto auto;gap:8px;align-items:center;width:100%;max-width:900px;margin:0 auto;padding:12px;border:1px solid #a8c6b51c;border-radius:20px;background:radial-gradient(ellipse at 50% 48%,#1a4240 0%,#123332 48%,#0c252c 100%);box-shadow:inset 0 0 55px #061519aa,0 18px 55px #0007;position:relative;overflow:hidden}
+#truthDare .td-board:before{content:"";position:absolute;inset:9px;border:1px solid #c7d9c91c;border-radius:15px;pointer-events:none}
+#truthDare .td-board-seats{display:contents}
+#truthDare .td-center-table{display:contents}
+#truthDare .td-seat{z-index:1;min-width:0;min-height:58px;padding:7px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;border-radius:11px;border:1px solid #a9c7b72c;background:linear-gradient(145deg,#18383b,#10282f);box-shadow:0 7px 18px #0005,inset 0 1px #ffffff0d}
+#truthDare .td-seat:nth-child(1){grid-column:2;grid-row:1}
+#truthDare .td-seat:nth-child(2){grid-column:3;grid-row:2}
+#truthDare .td-seat:nth-child(3){grid-column:2;grid-row:4}
+#truthDare .td-seat:nth-child(4){grid-column:1;grid-row:2}
+#truthDare .td-seat strong{font-size:.72rem;color:#f0e6ce;margin:1px 0}
+#truthDare .td-seat .tiny,#truthDare .td-seat small{font-size:.55rem;color:#9db7ad}
+#truthDare .td-seat-cards{display:flex;gap:3px;margin:2px 0 0}
+#truthDare .td-seat-card{width:20px;height:29px;border-radius:4px;border:1px solid #d5c18b;background:repeating-linear-gradient(135deg,#244b43 0 4px,#17352f 4px 8px);color:#e7c98b;font-size:.8rem;box-shadow:0 3px 7px #0006}
+#truthDare .td-seat.is-turn{border-color:#e7c98b;box-shadow:0 0 0 2px #e7c98b33,0 7px 18px #0005}
+#truthDare .td-seat.is-target{border-color:#9be0c5;box-shadow:0 0 0 3px #9be0c544,0 7px 18px #0005}
+#truthDare .td-turn-panel,#truthDare .td-table-stats{display:none!important}
+#truthDare #tdDrawPanel{display:contents}
+#truthDare .td-target-wrap{display:none!important}
+#truthDare #tdDealStage{grid-column:2;grid-row:2;min-width:0;width:100%;height:100%;min-height:220px;margin:0;border-radius:14px;background:radial-gradient(ellipse at center,#24514a,#173b38 66%,#13302f);display:flex;align-items:center;justify-content:center}
+#truthDare .td-deck-pile{left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg);width:56px;height:82px;opacity:.28}
+#truthDare .td-card-stage{width:min(100%,280px);min-height:185px;display:flex;align-items:center;justify-content:center}
+#truthDare .td-challenge-card{width:100%;min-height:175px;margin:0;border-radius:13px;padding:20px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#f8f0dd,#d7c49c);border:2px solid #e7d3a5;color:#23352f;box-shadow:0 13px 25px #0008,inset 0 1px #fff}
+#truthDare .td-challenge-card.back{background:repeating-linear-gradient(135deg,#244b43 0 7px,#183932 7px 14px);border:2px solid #d2b879;color:#e9d7a7}
+#truthDare .td-card-icon{font-size:1.5rem;margin-bottom:8px}
+#truthDare .td-card-label{font-size:.62rem;letter-spacing:.15em;font-weight:950;color:#9b624c}
+#truthDare .td-card-text{font-size:clamp(1rem,3.3vw,1.55rem);line-height:1.3;font-weight:900;color:#253a34;text-shadow:none;overflow-wrap:anywhere}
+#truthDare .td-challenge-card.back .td-card-label,#truthDare .td-challenge-card.back .td-card-text{color:#e9d7a7}
+#truthDare #tdGameStatus{grid-column:2;grid-row:3;min-height:40px;padding:8px 10px;text-align:center;font-size:.65rem;line-height:1.35;color:#d5e5da;background:#0b2227;border:1px solid #a9c7b722;border-radius:9px}
+#truthDare #tdTruthAnswerWrap{grid-column:2;grid-row:5;margin:0;padding:10px;border:1px solid #b3d4c62b;border-radius:11px;background:#0c252a}
+#truthDare #tdTruthAnswerWrap label{color:#d9c48f;font-size:.6rem}
+#truthDare #tdTruthAnswer{min-height:58px;margin:6px 0 0;background:#07171e;border-color:#9cbeb42b;font-size:.82rem}
+#truthDare #tdResponseActions{grid-column:2;grid-row:6;margin:0;display:flex;justify-content:center}
+#truthDare #tdResponseActions .btn{min-height:43px;font-size:.68rem;padding:9px 12px}
+#truthDare .td-rack-heading{grid-column:1/4;grid-row:5;display:flex;justify-content:center;align-items:center;margin:0;color:#e7c98b}
+#truthDare .td-rack-heading strong{font-size:.68rem;letter-spacing:.14em;color:#e7c98b}
+#truthDare .td-rack-heading span{font-size:.53rem;color:#9cb8ae}
+#truthDare .td-question-rack{grid-column:1/4;grid-row:6;display:flex;justify-content:center;align-items:stretch;gap:7px;margin:0;padding:3px 0;overflow-x:auto}
+#truthDare .td-question-slot{flex:1 1 0;min-width:0;max-width:145px;min-height:104px;padding:8px 7px;border-radius:8px;border:1px solid #e4d1a4;background:linear-gradient(145deg,#fff6e4,#d9c9a8);color:#263b34;box-shadow:0 5px 0 #806e4f,0 10px 15px #0006;transform:rotate(-1deg);text-align:left}
+#truthDare .td-question-slot:nth-child(even){transform:rotate(1deg)}
+#truthDare .td-question-slot .slot-index{font-size:.48rem;letter-spacing:.06em;color:#876a3e}
+#truthDare .td-question-slot .slot-prompt{font-size:clamp(.56rem,1.7vw,.75rem);line-height:1.25;color:#263b34;font-weight:850;margin-top:6px}
+#truthDare .td-question-slot:disabled{opacity:.5}
+#truthDare .td-question-slot.empty{background:repeating-linear-gradient(135deg,#1b3837 0 5px,#17312f 5px 10px);border:1px dashed #9ab5a4;color:#a5b9ae;box-shadow:none}
+#truthDare .td-question-slot.empty .slot-index,#truthDare .td-question-slot.empty .slot-prompt{color:#a5b9ae}
+#truthDare .td-choice-row{grid-column:1/4;grid-row:7;display:flex;justify-content:center;margin:0}
+#truthDare .td-dare-card{min-width:105px;min-height:62px;max-width:180px;padding:8px 16px!important;border-radius:9px!important;border:1px solid #82c5d7!important;background:linear-gradient(145deg,#a8d7e7,#4d91a8)!important;color:#102a33!important;box-shadow:0 5px 0 #244f60,0 9px 18px #0006!important;font-size:.7rem}
+#truthDare .td-draw-question,#truthDare .td-custom-question{display:none!important}
+#truthDare .td-hand{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px auto 0;padding:8px 10px;width:fit-content;max-width:100%;border:1px solid #c6d8c32b;border-radius:12px;background:#0d2429;box-shadow:0 9px 24px #0004}
+#truthDare .td-hand-title{margin:0}
+#truthDare .td-hand-title>strong{font-size:.58rem;letter-spacing:.1em;color:#e7c98b}
+#truthDare .td-hand .td-hand-cards{display:flex;gap:6px}
+#truthDare .td-hand-card{min-width:47px;min-height:62px;padding:5px;border-radius:7px;border:1px solid #e7c98b;background:linear-gradient(145deg,#fff4de,#cdbb94);color:#263b34;box-shadow:0 4px 0 #77684e,0 8px 12px #0006}
+#truthDare .td-hand-card strong{font-size:.53rem}
+#truthDare .td-hand .note{display:none}
+#truthDare .memory-shelf{margin:12px auto 0;max-width:900px;padding:10px 12px;border-radius:12px}
+#truthDare .memory-shelf h3{font-size:.7rem;margin:0}
+#truthDare .td-event-feed{max-height:80px;overflow:auto;margin-top:6px}
+#truthDare .td-event{font-size:.65rem;padding:6px 8px}
+#truthDare #tdEndGame,#truthDare #tdLeave{max-width:900px;display:block;margin-left:auto;margin-right:auto}
+@media(max-width:600px){
+ body:has(#truthDare:not(.hidden)) .wrap{padding:8px 7px 25px}
+ .td-arcade-heading{min-height:110px;margin-bottom:7px}
+ #truthDare .td-board{grid-template-columns:68px minmax(0,1fr) 68px;grid-template-rows:58px minmax(190px,auto) 44px 58px auto auto;gap:5px;padding:8px;border-radius:14px}
+ #truthDare .td-seat{padding:5px 2px;min-height:52px}
+ #truthDare .td-seat strong{font-size:.59rem}
+ #truthDare .td-seat small{font-size:.46rem}
+ #truthDare .td-seat-card{width:15px;height:22px;font-size:.58rem}
+ #truthDare #tdDealStage{min-height:190px}
+ #truthDare .td-card-stage{min-height:160px}
+ #truthDare .td-challenge-card{min-height:150px;padding:14px 10px}
+ #truthDare .td-rack-heading{flex-direction:column;gap:3px}
+ #truthDare .td-question-rack{gap:5px}
+ #truthDare .td-question-slot{min-height:94px;padding:6px 5px}
+ #truthDare .td-question-slot .slot-prompt{font-size:.57rem}
+ #truthDare .td-choice-row{grid-row:7}
+ #truthDare .td-dare-card{min-height:52px}
+}
+@media(max-width:390px){#truthDare .td-board{grid-template-columns:58px minmax(0,1fr) 58px}#truthDare .td-question-slot .slot-prompt{font-size:.52rem}}
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand">TWO <span>PEAS</span> ✦</div><div style="display:flex;align-items:center;gap:8px"><button class="sound-toggle" id="themeToggle" type="button" aria-pressed="false">☀️ LIGHT MODE</button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 SOUND ON</button><button class="lobby-music-toggle" id="lobbyMusicToggle" type="button" aria-pressed="true" title="Original soothing music plays in the Truth or Dare lobby">♫ LOBBY MUSIC ON</button><div class="tag">ONE BRAINCELL CLUB 🧠</div></div></header><div class="floaties" aria-hidden="true"><i>💗</i><i>🫛</i><i>✨</i><i>💌</i></div>
@@ -437,8 +529,7 @@ body.light-theme{color:#20394b;background:radial-gradient(ellipse at 8% 4%,#e5f5
 <button class="btn secondary" id="tdLobbyLeave" style="width:100%;margin-top:9px">← BACK TO HOME</button>
 </section>
 <section class="card hidden" id="truthDare">
-<div class="eyebrow">TWO PEAS · THE CARD TABLE</div>
-<div class="td-table-top"><h2 style="margin:14px 0 4px">Question or Dare 🃏</h2><span class="profile-chip" id="tdRoomBadge">ROOM ------</span></div>
+<div class="td-table-top td-arcade-heading"><div><div class="td-deck-kicker">ONE SHARED DECK</div><h2>QUESTION OR DARE</h2></div><span class="profile-chip" id="tdRoomBadge">ROOM ------</span></div>
 <div class="td-board"><div class="td-seat-grid td-board-seats" id="tdPlayers"></div><div class="td-center-table">
 <div class="td-turn-panel"><div><div class="tiny">CURRENT TURN</div><strong id="tdTurn">Player 1</strong></div><div class="td-round" id="tdRound">TURN 1</div></div>
 <div class="td-table-stats"><span class="td-stat" id="tdDeckCount">50 challenge cards</span><span class="td-stat" id="tdDiscardCount">0 discarded</span><span class="td-stat">2–4 players</span></div>
